@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rövanş — YKS &amp; KPSS Akıllı Fotoğraflı Hata Defteri</title>
-  <meta name="description" content="YKS (TYT - AYT) ve KPSS öğrencileri için akıllı fotoğraflı hata defteri, bilimsel Leitner 5 Kutu tekrar motoru, otomatik konu tanıma, Odak Kronometresi ve 180 özgün yeni nesil sorulu Kapışma." />
+  <meta name="description" content="YKS (TYT - AYT) ve KPSS öğrencileri için akıllı fotoğraflı hata defteri, bilimsel Leitner 5 Kutu tekrar motoru, otomatik konu tanıma, Odak Kronometresi ve 210 özgün yeni nesil (30 şekilli) sorulu Kapışma." />
   <meta property="og:title" content="Rövanş — Kendini geç." />
-  <meta property="og:description" content="Yanlış yaptığın soruları 1-3-7-21 gün Leitner sistemiyle kalıcı nete dönüştür. YKS ve KPSS için ücretsiz Android uygulaması." />
+  <meta property="og:description" content="Yanlış yaptığın soruları 1-3-7-21 gün Leitner sistemiyle kalıcı nete dönüştür. YKS ve KPSS için reklamsız Android uygulaması." />
   <meta property="og:image" content="./assets/og_cover.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
@@ -23,12 +23,28 @@
         <span class="brand-tag">Kendini geç.</span>
       </a>
       <nav class="main-nav" aria-label="Ana menü">
-        <a href="#leitner">Leitner sistemi</a>
+        <a href="#leitner">Leitner</a>
+        <a href="#ornek-soru">Resimli soru dene</a>
         <a href="#ozellikler">Özellikler</a>
+        <a href="#sss">SSS</a>
         <a href="#yayinevleri">Yayınevleri</a>
-        <a href="./gizlilik/">Gizlilik</a>
       </nav>
-      <a class="btn btn-primary btn-compact" href="#indir">Android'de dene</a>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-compact" href="#indir">Android'de dene</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobil menü">
+        <a href="#leitner">Leitner 5 Kutu sistemi</a>
+        <a href="#ornek-soru">Resimli yeni nesil soru dene</a>
+        <a href="#ozellikler">Tüm özellikler</a>
+        <a href="#sss">Sıkça sorulan sorular</a>
+        <a href="#yayinevleri">Yayınevleri iş birliği</a>
+        <a href="./gizlilik/">KVKK ve Gizlilik Politikası</a>
+      </nav>
     </div>
   </header>
 
@@ -45,18 +61,21 @@
             <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">
               Google Play'de Rövanş
             </a>
+            <a class="btn btn-secondary" href="#ornek-soru">
+              Resimli soru dene
+            </a>
             <a class="btn btn-secondary" href="https://instagram.com/rovansapp.tr" target="_blank" rel="noopener noreferrer">
-              @rovansapp.tr Instagram
+              @rovansapp.tr
             </a>
           </div>
           <div class="hero-facts" aria-label="Öne çıkan sayılar">
             <div>
               <div class="fact-value">18 ders, 102 konu</div>
-              <div class="fact-label">TYT, AYT ve KPSS otomatik konu algılama</div>
+              <div class="fact-label">YKS ve KPSS cihaz içi otomatik konu tanıma</div>
             </div>
             <div>
-              <div class="fact-value">180 yeni nesil</div>
-              <div class="fact-label">Özgün, 5 şıklı ve çözümlü kapışma havuzu</div>
+              <div class="fact-value">210 yeni nesil</div>
+              <div class="fact-label">30 şekilli + 180 metin çözümlü kapışma havuzu</div>
             </div>
             <div>
               <div class="fact-value">Reklamsız</div>
@@ -67,10 +86,10 @@
 
         <div class="hero-device-col">
           <div class="screen-switcher" role="group" aria-label="Uygulama ekran önizlemesi">
-            <button type="button" class="screen-tab" id="tab-home" aria-pressed="true" data-src="./assets/screen_home.png" data-alt="Rövanş Bugün ana ekranı: günlük hedef, haftalık seri ve Odak Kronometresi" data-caption="Bugün ekranı: sınav geri sayımı, günlük rövanş kotası, seri takibi ve Odak Kronometresi.">
+            <button type="button" class="screen-tab" aria-pressed="true" data-src="./assets/screen_home.png" data-alt="Rövanş Bugün ana ekranı: günlük hedef, haftalık seri ve Odak Kronometresi" data-caption="Bugün ekranı: sınav geri sayımı, günlük rövanş kotası, seri takibi ve Odak Kronometresi.">
               Bugün ekranı
             </button>
-            <button type="button" class="screen-tab" id="tab-duel" aria-pressed="false" data-src="./assets/screen_kapisma.png" data-alt="Rövanş Kapışma ekranı: 180 özgün ÖSYM yeni nesil soru ve arkadaş düellosu" data-caption="Kapışma ekranı: 180 özgün yeni nesil soruyla tek kişilik hızlı pratik veya arkadaş düellosu.">
+            <button type="button" class="screen-tab" aria-pressed="false" data-src="./assets/screen_kapisma.png" data-alt="Rövanş Kapışma ekranı: özgün ÖSYM yeni nesil soru havuzu ve arkadaş düellosu" data-caption="Kapışma ekranı: 210 özgün yeni nesil soruyla tek kişilik hızlı pratik veya arkadaş düellosu.">
               Kapışma ekranı
             </button>
           </div>
@@ -137,6 +156,39 @@
       </div>
     </section>
 
+    <section class="demo-section" id="ornek-soru">
+      <div class="container">
+        <div class="demo-header">
+          <div class="section-intro">
+            <h2>Şekilli yeni nesil soruyu burada dene</h2>
+            <p>
+              Rövanş Kapışma havuzundaki özgün, 5 şıklı ve çözümlü şekilli sorulardan üçünü doğrudan web sayfasında çözebilirsin.
+            </p>
+          </div>
+          <div class="demo-tabs" role="tablist" aria-label="Örnek soru seçimi">
+            <button type="button" class="demo-tab" role="tab" aria-selected="true" data-demo="0">TYT Geometri</button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="1">AYT Matematik</button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="2">KPSS Grafik</button>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-figure-box">
+            <div class="demo-meta-row">
+              <span class="demo-badge" id="demo-exam-badge">TYT · Geometri</span>
+              <span class="demo-badge demo-badge-amber" id="demo-topic-badge">Üçgende Açı &amp; Benzerlik</span>
+            </div>
+            <div class="demo-svg-stage" id="demo-svg-stage" aria-label="Soru şekli"></div>
+          </div>
+          <div>
+            <p class="demo-prompt" id="demo-prompt"></p>
+            <div class="demo-options" id="demo-options"></div>
+            <div class="demo-solution" id="demo-solution" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="chapters" id="ozellikler">
       <div class="container">
         <article class="chapter">
@@ -144,7 +196,7 @@
             <h2>Fotoğrafı çek, işareti gizle, konuyu otomatik tanı</h2>
             <p>
               Kitapta kalemle işaretlediğin şık yüzünden soruyu tekrar çözerken cevabı hatırlama derdi biter.
-              Rövanş'ın dahili görüntü stüdyosu fotoğrafı kağıt netliğine getirir ve cihaz içi OCR ile ders/konuyu otomatik önerir.
+              Rövanş'ın dahili görüntü stüdyosu fotoğrafı kağıt netliğine getirir ve cihaz içi OCR ile ders ve konuyu otomatik önerir.
             </p>
             <ul class="chapter-list">
               <li>Kırpma, beyaz fırça ile eski işareti gizleme ve belge netleştirme stüdyosu</li>
@@ -159,14 +211,14 @@
               <span class="chip chip-highlight">TYT Matematik</span>
               <span class="chip chip-highlight">TYT Geometri</span>
               <span class="chip">TYT Türkçe</span>
-              <span class="chip">TYT Fizik · Kimya · Biyoloji</span>
+              <span class="chip">TYT Fizik, Kimya, Biyoloji</span>
               <span class="chip">TYT Sosyal Bilimler</span>
               <span class="chip chip-highlight">AYT Matematik</span>
-              <span class="chip">AYT Fizik · Kimya · Biyoloji</span>
-              <span class="chip">AYT Edebiyat &amp; Sosyal</span>
+              <span class="chip">AYT Fizik, Kimya, Biyoloji</span>
+              <span class="chip">AYT Edebiyat ve Sosyal</span>
               <span class="chip chip-highlight">KPSS Genel Yetenek</span>
-              <span class="chip">KPSS Tarih · Coğrafya</span>
-              <span class="chip">Vatandaşlık &amp; Eğitim / ÖABT</span>
+              <span class="chip">KPSS Tarih ve Coğrafya</span>
+              <span class="chip">Vatandaşlık ve Eğitim / ÖABT</span>
             </div>
             <div class="privacy-note">
               İnternet kesildiğinde bile cihazındaki tüm kayıtlı sorularla rövanş çözebilir, Defterim'i filtreleyebilir ve A4 PDF üretebilirsin.
@@ -213,13 +265,13 @@
 
         <article class="chapter">
           <div class="chapter-text">
-            <h2>180 özgün yeni nesil soruyla arkadaş kapışması</h2>
+            <h2>210 özgün yeni nesil soruyla arkadaş kapışması</h2>
             <p>
               Arkadaşlarını kullanıcı adıyla ekle; aynı anda çevrimiçi olmanıza gerek kalmadan
               5 soruluk süreli sıra tabanlı kapışmalar yap veya çevrimdışı tek kişilik hızlı pratik çöz.
             </p>
             <ul class="chapter-list">
-              <li>TYT (70), AYT (50) ve KPSS (60) olmak üzere 18 dersten 180 özgün 5 şıklı yeni nesil soru</li>
+              <li>TYT (80), AYT (60) ve KPSS (70) olmak üzere 30 şekilli + 180 metin yeni nesil 5 şıklı soru</li>
               <li>Sunucu doğrulamalı süre, puan ve beraberlik eşitlik bozma sistemi</li>
               <li>Kapışma bittiğinde her sorunun adım adım yazılı çözümü ve doğru şık karşılaştırması</li>
               <li>Kapışma sonuçları kişisel Leitner tekrar takvimini bozmaz; kullanıcı güvenliği için şikayet ve engelleme hazır</li>
@@ -230,15 +282,15 @@
             <div class="spec-rows">
               <div class="spec-row">
                 <strong>TYT (7 ders)</strong>
-                <span>70 özgün 5 şıklı yeni nesil soru</span>
+                <span>80 soru (10 şekilli + 70 metin)</span>
               </div>
               <div class="spec-row">
                 <strong>AYT (5 ders)</strong>
-                <span>50 özgün 5 şıklı yeni nesil soru</span>
+                <span>60 soru (10 şekilli + 50 metin)</span>
               </div>
               <div class="spec-row">
                 <strong>KPSS (6 ders)</strong>
-                <span>60 özgün 5 şıklı yeni nesil soru</span>
+                <span>70 soru (10 şekilli + 60 metin)</span>
               </div>
               <div class="spec-row">
                 <strong>Telif ve gizlilik</strong>
@@ -247,6 +299,38 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="faq-section" id="sss">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sıkça sorulan sorular</h2>
+          <p>Öğrencilerin ve velilerin en çok merak ettiği konulara net cevaplar.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Rövanş ücretsiz mi ve içinde reklam var mı?</summary>
+            <p>Evet, Rövanş v2.0 tamamen ücretsizdir ve içinde dikkat dağıtan hiçbir reklam ağı bulunmaz.</p>
+          </details>
+          <details class="faq-item">
+            <summary>İnternetim yokken uygulamayı kullanabilir miyim?</summary>
+            <p>Evet. Yeni soru yükleme ve arkadaş kapışması internet gerektirir; ancak kayıtlı tüm sorularınla rövanş çözme, Defterim'de filtreleme, A4 PDF kitapçık üretme, Odak Kronometresi ve 210 soruluk Yeni Nesil Hızlı Pratik internet olmadan da çalışır.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Defterime yüklediğim soru fotoğraflarını başkası görebilir mi?</summary>
+            <p>Hayır. Fotoğrafların yalnızca kendi şifreli özel bulut klasöründe ve cihazında saklanır; arkadaş kapışmasında bile yalnızca Rövanş'ın özgün açık soru havuzu kullanılır.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Odak Kronometresi'ndeki ekran sabitleme telefonuma zarar verir mi?</summary>
+            <p>Kesinlikle hayır. Üçüncü parti tehlikeli erişilebilirlik izinleri değil, Android'in kendi resmi Ekran Sabitleme (Screen Pinning) özelliği kullanılır ve Ayarlar ekranından tek dokunuşla açılıp kapatılabilir.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Hesabımı ve yüklediğim tüm soruları istediğim zaman silebilir miyim?</summary>
+            <p>Evet. Uygulama içinden Ayarlar → Hesabımı Kalıcı Sil adımından şifreni doğrulayarak hesabını, tüm soru fotoğraflarını ve çalışma geçmişini hem cihazından hem de bulut sunucusundan anında kalıcı olarak silebilirsin.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -262,7 +346,7 @@
         <div class="partner-card">
           <h3>İş birliği ve iletişim</h3>
           <p>
-            Yayınevi sponsorluğu, okul/kurs iş birlikleri veya geri bildirimleriniz için doğrudan ASGEG Group ekibine yazabilirsiniz.
+            Yayınevi sponsorluğu, okul veya kurs iş birlikleri ya da geri bildirimleriniz için doğrudan ASGEG Group ekibine yazabilirsiniz.
           </p>
           <a class="btn btn-accent" href="mailto:asgeggroup@gmail.com?subject=Rovans%20Is%20Birligi">
             asgeggroup@gmail.com
@@ -288,6 +372,20 @@
   </footer>
 
   <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
     // Interactive hero screen switcher
     const screenTabs = document.querySelectorAll('.screen-tab');
     const previewImg = document.getElementById('preview-img');
@@ -346,6 +444,140 @@
         detailRule.textContent = item.rule;
       });
     });
+
+    // Interactive Illustrated Yeni Nesil Question Playground
+    const demoQuestions = [
+      {
+        exam: 'TYT · Geometri',
+        topic: 'Üçgende Açı & Benzerlik',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" rx="12" fill="#FFFFFF"/>
+          <polygon points="90,225 395,225 225,45" fill="#F7F5FF" stroke="#0F0B2B" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="158" y1="135" x2="310" y2="135" stroke="#5B2EFF" stroke-width="2.6"/>
+          <polyline points="224,129 234,135 224,141" fill="none" stroke="#5B2EFF" stroke-width="2.2"/>
+          <polyline points="236,219 246,225 236,231" fill="none" stroke="#0F0B2B" stroke-width="2.2"/>
+          <text x="220" y="34" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="#0F0B2B">A</text>
+          <text x="72" y="232" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="#0F0B2B">B</text>
+          <text x="403" y="232" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="#0F0B2B">C</text>
+          <text x="136" y="139" font-family="Poppins,sans-serif" font-size="15" font-weight="700" fill="#5B2EFF">D</text>
+          <text x="318" y="139" font-family="Poppins,sans-serif" font-size="15" font-weight="700" fill="#5B2EFF">E</text>
+          <text x="178" y="92" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">6 cm</text>
+          <text x="108" y="188" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">4 cm</text>
+          <text x="224" y="124" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#5B2EFF">9 cm</text>
+          <text x="226" y="249" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#B45309">x = ?</text>
+          <text x="342" y="42" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">[DE] // [BC]</text>
+        </svg>`,
+        prompt: 'Bir mimar, üçgen biçimindeki çatı maketinde zemine paralel [DE] destek kirişi yerleştiriyor. Şekilde [DE] // [BC], |AD| = 6 cm, |DB| = 4 cm ve |DE| = 9 cm olduğuna göre taban kirişi |BC| = x kaç cm\'dir?',
+        options: ['12', '13,5', '15', '16', '18'],
+        correctIndex: 2,
+        solution: 'Temel benzerlik teoremine göre |AD| / |AB| = |DE| / |BC| olur. |AB| = 6 + 4 = 10 cm olduğundan 6 / 10 = 9 / x ⇒ 6x = 90 ⇒ x = 15 cm bulunur.'
+      },
+      {
+        exam: 'AYT · Matematik',
+        topic: 'Parabol & İkinci Dereceden Fonksiyonlar',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" rx="12" fill="#FFFFFF"/>
+          <line x1="50" y1="220" x2="435" y2="220" stroke="#0F0B2B" stroke-width="2"/>
+          <line x1="125" y1="28" x2="125" y2="245" stroke="#0F0B2B" stroke-width="2"/>
+          <path d="M 125 220 Q 245 -30 365 220" fill="none" stroke="#5B2EFF" stroke-width="3.2"/>
+          <line x1="245" y1="95" x2="245" y2="220" stroke="#FF8A00" stroke-width="2" stroke-dasharray="6,5"/>
+          <circle cx="245" cy="95" r="5.5" fill="#FF8A00"/>
+          <circle cx="125" cy="220" r="4.5" fill="#0F0B2B"/>
+          <circle cx="365" cy="220" r="4.5" fill="#0F0B2B"/>
+          <text x="424" y="212" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">x (sn)</text>
+          <text x="134" y="40" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">h(x) (m)</text>
+          <text x="112" y="238" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">0</text>
+          <text x="240" y="238" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">3</text>
+          <text x="360" y="238" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">6</text>
+          <text x="256" y="92" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#B45309">T(3, 18)</text>
+        </svg>`,
+        prompt: 'Yer seviyesinden fırlatılan bir deney roketinin yüksekliği h(x) parabolüyle modellenmiştir. Grafikte roket 3. saniyede maksimum 18 m yüksekliğe ulaşıp 6. saniyede yere düşmektedir. Buna göre roket 1. saniyede yerden kaç metre yüksektedir?',
+        options: ['8', '10', '12', '14', '16'],
+        correctIndex: 1,
+        solution: 'Kökler 0 ve 6 olduğundan h(x) = a·x·(x − 6) yazılır. T(3, 18) noktası denklemi sağlar: 18 = a·3·(−3) ⇒ a = −2. Böylece h(x) = −2x(x − 6) olur ve h(1) = −2·1·(−5) = 10 metre bulunur.'
+      },
+      {
+        exam: 'KPSS · Matematik (GY)',
+        topic: 'Sayısal Mantık & Tablo-Grafik',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" rx="12" fill="#FFFFFF"/>
+          <line x1="65" y1="220" x2="435" y2="220" stroke="#0F0B2B" stroke-width="2"/>
+          <line x1="65" y1="35" x2="65" y2="220" stroke="#0F0B2B" stroke-width="2"/>
+          <line x1="65" y1="175" x2="430" y2="175" stroke="#E2DDFF" stroke-width="1"/>
+          <line x1="65" y1="130" x2="430" y2="130" stroke="#E2DDFF" stroke-width="1"/>
+          <line x1="65" y1="85" x2="430" y2="85" stroke="#E2DDFF" stroke-width="1"/>
+          <rect x="98" y="130" width="52" height="90" rx="6" fill="#5B2EFF"/>
+          <rect x="188" y="85" width="52" height="135" rx="6" fill="#8B5CF6"/>
+          <rect x="278" y="152" width="52" height="68" rx="6" fill="#5B2EFF"/>
+          <rect x="368" y="62" width="52" height="158" rx="6" fill="#FF8A00"/>
+          <text x="115" y="122" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">40</text>
+          <text x="205" y="77" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">60</text>
+          <text x="295" y="144" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">30</text>
+          <text x="385" y="54" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#B45309">70</text>
+          <text x="108" y="240" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Pzt</text>
+          <text x="200" y="240" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Sal</text>
+          <text x="290" y="240" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Çar</text>
+          <text x="380" y="240" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Per</text>
+          <text x="22" y="45" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#433E63">Soru</text>
+        </svg>`,
+        prompt: 'Grafikte bir KPSS adayının dört günde çözdüğü soru sayıları verilmiştir. Bu aday cuma günü kaç soru çözerse beş günlük ortalama soru sayısı 54 olur?',
+        options: ['55', '60', '65', '70', '75'],
+        correctIndex: 3,
+        solution: 'Beş günlük ortalamanın 54 olması için toplam 5 × 54 = 270 soru gerekir. İlk dört günün toplamı 40 + 60 + 30 + 70 = 200 olduğundan cuma günü 270 − 200 = 70 soru çözmelidir.'
+      }
+    ];
+
+    const demoTabs = document.querySelectorAll('.demo-tab');
+    const demoExamBadge = document.getElementById('demo-exam-badge');
+    const demoTopicBadge = document.getElementById('demo-topic-badge');
+    const demoSvgStage = document.getElementById('demo-svg-stage');
+    const demoPrompt = document.getElementById('demo-prompt');
+    const demoOptions = document.getElementById('demo-options');
+    const demoSolution = document.getElementById('demo-solution');
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+
+    function renderDemoQuestion(index) {
+      const q = demoQuestions[index];
+      demoExamBadge.textContent = q.exam;
+      demoTopicBadge.textContent = q.topic;
+      demoSvgStage.innerHTML = q.svg;
+      demoPrompt.textContent = q.prompt;
+      demoSolution.classList.remove('visible');
+      demoSolution.innerHTML = '';
+      demoOptions.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'demo-option';
+        btn.innerHTML = `<span class="demo-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => {
+          const allBtns = demoOptions.querySelectorAll('.demo-option');
+          allBtns.forEach((b, idx) => {
+            b.classList.remove('is-correct', 'is-wrong');
+            if (idx === q.correctIndex) b.classList.add('is-correct');
+          });
+          if (i !== q.correctIndex) {
+            btn.classList.add('is-wrong');
+          }
+          const heading = i === q.correctIndex
+            ? `Doğru! Cevap ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`
+            : `Doğru şık: ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+          demoSolution.innerHTML = `<strong>${heading}</strong>${q.solution}`;
+          demoSolution.classList.add('visible');
+        });
+        demoOptions.appendChild(btn);
+      });
+    }
+
+    demoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        demoTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        renderDemoQuestion(Number(tab.dataset.demo));
+      });
+    });
+    renderDemoQuestion(0);
   </script>
 </body>
 </html>
