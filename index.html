@@ -4,45 +4,348 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rövanş — YKS &amp; KPSS Akıllı Fotoğraflı Hata Defteri</title>
-  <style>
-    :root { --primary: #5B2EFF; --secondary: #8B5CF6; --accent: #FF8A00; --bg: #0F0B2B; --card: #1A1442; --text: #F5F3FF; --muted: #C4B5FD; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
-    .badge { display: inline-block; background: rgba(255,138,0,0.16); color: #FFB347; border: 1px solid rgba(255,138,0,0.4); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-    h1 { font-size: 32px; margin: 14px 0 8px; }
-    p.lead { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
-    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    a.card { display: block; text-decoration: none; color: var(--text); background: var(--card); border: 1px solid rgba(139,92,246,0.28); border-radius: 16px; padding: 20px; transition: transform .15s, border-color .15s; }
-    a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card h2 { font-size: 18px; margin: 0 0 6px; color: #FFFFFF; }
-    .card p { font-size: 14px; margin: 0; color: var(--muted); }
-    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: var(--muted); }
-    footer a { color: #FFB347; }
-  </style>
+  <meta name="description" content="YKS (TYT - AYT) ve KPSS öğrencileri için akıllı fotoğraflı hata defteri, bilimsel Leitner 5 Kutu tekrar motoru, otomatik konu tanıma, Odak Kronometresi ve 180 özgün yeni nesil sorulu Kapışma." />
+  <meta property="og:title" content="Rövanş — Kendini geç." />
+  <meta property="og:description" content="Yanlış yaptığın soruları 1-3-7-21 gün Leitner sistemiyle kalıcı nete dönüştür. YKS ve KPSS için ücretsiz Android uygulaması." />
+  <meta property="og:image" content="./assets/og_cover.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">ASGEG Group · com.asgeggroup.rovans</span>
-    <h1>Rövanş — Kendini geç.</h1>
-    <p class="lead">YKS (TYT – AYT) ve KPSS öğrencileri için akıllı fotoğraflı hata defteri, bilimsel Leitner 5 Kutu aralıklı tekrar motoru, Odak Kronometresi ve 180 özgün yeni nesil sorulu Kapışma uygulaması.</p>
-    <div class="grid">
-      <a class="card" href="./gizlilik/">
-        <h2>KVKK &amp; Gizlilik Politikası</h2>
-        <p>Veri işleme, güvenlik, şifreleme, RLS ve kullanıcı hakları.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" aria-label="Rövanş Ana Sayfa">
+        <img class="brand-wordmark" src="./assets/logo_ana.png" alt="Rövanş" />
+        <span class="brand-tag">Kendini geç.</span>
       </a>
-      <a class="card" href="./kosullar/">
-        <h2>Kullanım Koşulları</h2>
-        <p>Hizmet kapsamı, hibrit kullanım, topluluk ve telif kuralları.</p>
-      </a>
-      <a class="card" href="./hesap-sil/">
-        <h2>Hesap ve Veri Silme</h2>
-        <p>Hesabınızı ve bulut/cihaz verilerinizi kalıcı olarak silme adımları.</p>
-      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="#leitner">Leitner sistemi</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#yayinevleri">Yayınevleri</a>
+        <a href="./gizlilik/">Gizlilik</a>
+      </nav>
+      <a class="btn btn-primary btn-compact" href="#indir">Android'de dene</a>
     </div>
-    <footer>
-      Geliştirici: <strong>ASGEG Group</strong> · İletişim: <a href="mailto:asgeggroup@gmail.com">asgeggroup@gmail.com</a>
-    </footer>
-  </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Yanlış yaptığın her soru, sınav günündeki netin olsun.</h1>
+          <p class="hero-lead">
+            Rövanş, YKS (TYT – AYT) ve KPSS'de yapamadığın soruları telefon galerisinde unutulmaktan kurtarır.
+            Fotoğrafı çek, eski işareti gizle; bilimsel 1-3-7-21 gün döngüsü unutulmadan hemen önce soruyu yeniden karşına çıkarsın.
+          </p>
+          <div class="hero-actions" id="indir">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">
+              Google Play'de Rövanş
+            </a>
+            <a class="btn btn-secondary" href="https://instagram.com/rovansapp.tr" target="_blank" rel="noopener noreferrer">
+              @rovansapp.tr Instagram
+            </a>
+          </div>
+          <div class="hero-facts" aria-label="Öne çıkan sayılar">
+            <div>
+              <div class="fact-value">18 ders, 102 konu</div>
+              <div class="fact-label">TYT, AYT ve KPSS otomatik konu algılama</div>
+            </div>
+            <div>
+              <div class="fact-value">180 yeni nesil</div>
+              <div class="fact-label">Özgün, 5 şıklı ve çözümlü kapışma havuzu</div>
+            </div>
+            <div>
+              <div class="fact-value">Reklamsız</div>
+              <div class="fact-label">Çevrimdışı tekrar, A4 PDF ve özel bulut</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-device-col">
+          <div class="screen-switcher" role="group" aria-label="Uygulama ekran önizlemesi">
+            <button type="button" class="screen-tab" id="tab-home" aria-pressed="true" data-src="./assets/screen_home.png" data-alt="Rövanş Bugün ana ekranı: günlük hedef, haftalık seri ve Odak Kronometresi" data-caption="Bugün ekranı: sınav geri sayımı, günlük rövanş kotası, seri takibi ve Odak Kronometresi.">
+              Bugün ekranı
+            </button>
+            <button type="button" class="screen-tab" id="tab-duel" aria-pressed="false" data-src="./assets/screen_kapisma.png" data-alt="Rövanş Kapışma ekranı: 180 özgün ÖSYM yeni nesil soru ve arkadaş düellosu" data-caption="Kapışma ekranı: 180 özgün yeni nesil soruyla tek kişilik hızlı pratik veya arkadaş düellosu.">
+              Kapışma ekranı
+            </button>
+          </div>
+          <div class="phone-shell">
+            <div class="phone-screen">
+              <img id="preview-img" src="./assets/screen_home.png" alt="Rövanş Bugün ana ekranı: günlük hedef, haftalık seri ve Odak Kronometresi" />
+            </div>
+          </div>
+          <p class="device-caption" id="preview-caption">
+            Bugün ekranı: sınav geri sayımı, günlük rövanş kotası, seri takibi ve Odak Kronometresi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="leitner-section" id="leitner">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Bilimsel Leitner 5 Kutu tekrar döngüsü</h2>
+          <p>
+            Bir soruyu çözdüğün anda öğrenmiş sayılmazsın. Rövanş, her yanlış soruyu 5 aşamalı hafıza merdiveninde takip eder;
+            doğru çözdükçe aralığı büyütür, takılırsan 1. kutuya geri alır.
+          </p>
+        </div>
+
+        <div class="leitner-track" role="tablist" aria-label="Leitner 5 kutu adımları">
+          <button type="button" class="leitner-step" role="tab" aria-selected="true" data-step="0">
+            <div class="step-box">1. Kutu</div>
+            <div class="step-day">1 Gün</div>
+            <div class="step-short">İlk rövanş</div>
+          </button>
+          <button type="button" class="leitner-step" role="tab" aria-selected="false" data-step="1">
+            <div class="step-box">2. Kutu</div>
+            <div class="step-day">3 Gün</div>
+            <div class="step-short">Pekiştirme</div>
+          </button>
+          <button type="button" class="leitner-step" role="tab" aria-selected="false" data-step="2">
+            <div class="step-box">3. Kutu</div>
+            <div class="step-day">7 Gün</div>
+            <div class="step-short">Haftalık kontrol</div>
+          </button>
+          <button type="button" class="leitner-step" role="tab" aria-selected="false" data-step="3">
+            <div class="step-box">4. Kutu</div>
+            <div class="step-day">21 Gün</div>
+            <div class="step-short">Uzun süreli hafıza</div>
+          </button>
+          <button type="button" class="leitner-step" role="tab" aria-selected="false" data-step="4">
+            <div class="step-box">5. Kutu</div>
+            <div class="step-day">Öğrenildi</div>
+            <div class="step-short">Kalıcı net</div>
+          </button>
+        </div>
+
+        <div class="leitner-detail" id="leitner-detail" aria-live="polite">
+          <div>
+            <h3 id="detail-title">1. Kutu: Ertesi gün ilk yüzleşme</h3>
+            <p id="detail-body">
+              Yeni eklediğin veya önceki tekrarında takıldığın soru 24 saat sonra yeniden karşına çıkar.
+              Bölünmüş karalama tahtasında kağıt-kalem aramadan soruyu sıfırdan çözersin.
+            </p>
+          </div>
+          <div class="leitner-rule" id="detail-rule">Doğru çözersen 2. Kutuya (3 Gün) çıkar</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapters" id="ozellikler">
+      <div class="container">
+        <article class="chapter">
+          <div class="chapter-text">
+            <h2>Fotoğrafı çek, işareti gizle, konuyu otomatik tanı</h2>
+            <p>
+              Kitapta kalemle işaretlediğin şık yüzünden soruyu tekrar çözerken cevabı hatırlama derdi biter.
+              Rövanş'ın dahili görüntü stüdyosu fotoğrafı kağıt netliğine getirir ve cihaz içi OCR ile ders/konuyu otomatik önerir.
+            </p>
+            <ul class="chapter-list">
+              <li>Kırpma, beyaz fırça ile eski işareti gizleme ve belge netleştirme stüdyosu</li>
+              <li>Cihaz içi Google ML Kit OCR ile 18 ders ve 102 alt konuyu saniyede algılama</li>
+              <li>2 aşamalı ipucu ve tam çözüm fotoğrafı/notu desteği</li>
+              <li>Fotoğrafların yalnızca kendi şifreli hesabında kalır; başka kullanıcılarla paylaşılmaz</li>
+            </ul>
+          </div>
+          <div class="chapter-panel">
+            <div class="panel-title">Desteklenen sınav ve ders kapsamı</div>
+            <div class="subject-chips">
+              <span class="chip chip-highlight">TYT Matematik</span>
+              <span class="chip chip-highlight">TYT Geometri</span>
+              <span class="chip">TYT Türkçe</span>
+              <span class="chip">TYT Fizik · Kimya · Biyoloji</span>
+              <span class="chip">TYT Sosyal Bilimler</span>
+              <span class="chip chip-highlight">AYT Matematik</span>
+              <span class="chip">AYT Fizik · Kimya · Biyoloji</span>
+              <span class="chip">AYT Edebiyat &amp; Sosyal</span>
+              <span class="chip chip-highlight">KPSS Genel Yetenek</span>
+              <span class="chip">KPSS Tarih · Coğrafya</span>
+              <span class="chip">Vatandaşlık &amp; Eğitim / ÖABT</span>
+            </div>
+            <div class="privacy-note">
+              İnternet kesildiğinde bile cihazındaki tüm kayıtlı sorularla rövanş çözebilir, Defterim'i filtreleyebilir ve A4 PDF üretebilirsin.
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter">
+          <div class="chapter-text">
+            <h2>Odak Kronometresi ve ÖSYM formatında A4 PDF kitapçık</h2>
+            <p>
+              Ders başında telefona dalmayı önleyen Odak Kronometresi ile kesintisiz çalış;
+              biriken yanlışlarından tek dokunuşla gerçek sınav düzeninde kendi deneme kitapçığını bastır.
+            </p>
+            <ul class="chapter-list">
+              <li>Pomodoro (25 dk), Derin Odak (50 dk), Serbest Kronometre ve Özel Süre (10–180 dk)</li>
+              <li>Ayarlar'dan açılıp kapatılabilen resmi Android Ekran Sabitleme kilidi ve odak kesintisi sayacı</li>
+              <li>2×2 veya 2×3 gerçek ÖSYM 2 sütunlu A4 PDF kitapçık + otomatik cevap anahtarı sayfası</li>
+              <li>Günlük rövanşını tamamlayınca tek dokunuşla 9:16 Hikaye ödül kartı</li>
+            </ul>
+          </div>
+          <div class="chapter-panel">
+            <div class="panel-title">Çalışma araçları özeti</div>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <strong>Odak kilidi</strong>
+                <span>Resmi Android Screen Pinning (aç/kapa)</span>
+              </div>
+              <div class="spec-row">
+                <strong>Karalama tahtası</strong>
+                <span>Sorunun altında renk, silgi ve geri al</span>
+              </div>
+              <div class="spec-row">
+                <strong>PDF deneme</strong>
+                <span>2 sütunlu A4, boş çözüm alanı + anahtar</span>
+              </div>
+              <div class="spec-row">
+                <strong>Çevrimdışı mod</strong>
+                <span>Tekrar, PDF, Odak ve Hızlı Pratik internet istemez</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter">
+          <div class="chapter-text">
+            <h2>180 özgün yeni nesil soruyla arkadaş kapışması</h2>
+            <p>
+              Arkadaşlarını kullanıcı adıyla ekle; aynı anda çevrimiçi olmanıza gerek kalmadan
+              5 soruluk süreli sıra tabanlı kapışmalar yap veya çevrimdışı tek kişilik hızlı pratik çöz.
+            </p>
+            <ul class="chapter-list">
+              <li>TYT (70), AYT (50) ve KPSS (60) olmak üzere 18 dersten 180 özgün 5 şıklı yeni nesil soru</li>
+              <li>Sunucu doğrulamalı süre, puan ve beraberlik eşitlik bozma sistemi</li>
+              <li>Kapışma bittiğinde her sorunun adım adım yazılı çözümü ve doğru şık karşılaştırması</li>
+              <li>Kapışma sonuçları kişisel Leitner tekrar takvimini bozmaz; kullanıcı güvenliği için şikayet ve engelleme hazır</li>
+            </ul>
+          </div>
+          <div class="chapter-panel">
+            <div class="panel-title">Yeni Nesil Havuz Dağılımı (v2.0)</div>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <strong>TYT (7 ders)</strong>
+                <span>70 özgün 5 şıklı yeni nesil soru</span>
+              </div>
+              <div class="spec-row">
+                <strong>AYT (5 ders)</strong>
+                <span>50 özgün 5 şıklı yeni nesil soru</span>
+              </div>
+              <div class="spec-row">
+                <strong>KPSS (6 ders)</strong>
+                <span>60 özgün 5 şıklı yeni nesil soru</span>
+              </div>
+              <div class="spec-row">
+                <strong>Telif ve gizlilik</strong>
+                <span>Kapışmada öğrenci fotoğrafı paylaşılmaz</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="partner-band" id="yayinevleri">
+      <div class="container partner-grid">
+        <div>
+          <h2>Yayınevleri ve eğitim kurumları için sponsorlu kapışma paketleri</h2>
+          <p>
+            Rövanş'ın dinamik soru havuzu altyapısı, yayınevlerinin kendi özgün ve lisanslı deneme sorularını
+            doğrudan YKS ve KPSS öğrencilerine marka rozetiyle sunabileceği şekilde tasarlandı.
+          </p>
+        </div>
+        <div class="partner-card">
+          <h3>İş birliği ve iletişim</h3>
+          <p>
+            Yayınevi sponsorluğu, okul/kurs iş birlikleri veya geri bildirimleriniz için doğrudan ASGEG Group ekibine yazabilirsiniz.
+          </p>
+          <a class="btn btn-accent" href="mailto:asgeggroup@gmail.com?subject=Rovans%20Is%20Birligi">
+            asgeggroup@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/logo_ana.png" alt="Rövanş" />
+        <span class="footer-meta">© 2026 ASGEG Group · com.asgeggroup.rovans</span>
+      </div>
+      <div class="footer-links">
+        <a href="./gizlilik/">KVKK ve Gizlilik Politikası</a>
+        <a href="./kosullar/">Kullanım Koşulları</a>
+        <a href="./hesap-sil/">Hesap ve Veri Silme</a>
+        <a href="https://instagram.com/rovansapp.tr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive hero screen switcher
+    const screenTabs = document.querySelectorAll('.screen-tab');
+    const previewImg = document.getElementById('preview-img');
+    const previewCaption = document.getElementById('preview-caption');
+    screenTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        screenTabs.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        previewImg.src = btn.dataset.src;
+        previewImg.alt = btn.dataset.alt;
+        previewCaption.textContent = btn.dataset.caption;
+      });
+    });
+
+    // Interactive Leitner 5-box explorer
+    const leitnerData = [
+      {
+        title: '1. Kutu: Ertesi gün ilk yüzleşme',
+        body: 'Yeni eklediğin veya önceki tekrarında takıldığın soru 24 saat sonra yeniden karşına çıkar. Bölünmüş karalama tahtasında kağıt-kalem aramadan soruyu sıfırdan çözersin.',
+        rule: 'Doğru çözersen 2. Kutuya (3 Gün) çıkar'
+      },
+      {
+        title: '2. Kutu: 3 gün sonra pekiştirme',
+        body: 'Bir kez doğru çözdüğün soru kısa süreli hafızadan çıkarken yeniden test edilir. Şıkkı gizlediğin için gerçekten çözüp çözmediğini net görürsün.',
+        rule: 'Doğru çözersen 3. Kutuya (7 Gün) çıkar'
+      },
+      {
+        title: '3. Kutu: Haftalık hafıza kontrolü',
+        body: 'Yedi gün aradan sonra aynı soru tipini tereddüt etmeden çözebiliyorsan çözüm stratejisi oturmaya başlamış demektir.',
+        rule: 'Doğru çözersen 4. Kutuya (21 Gün) çıkar'
+      },
+      {
+        title: '4. Kutu: 21 günlük uzun süreli test',
+        body: 'Üç hafta sonra bile aynı soruyu doğru yaptığında bilgi artık uzun süreli belleğe yerleşir. Hata yaparsan sıfırdan 1. Kutuya döner.',
+        rule: 'Doğru çözersen Öğrenildi (5. Kutu) olur'
+      },
+      {
+        title: '5. Kutu: Öğrenildi ve kalıcı nete dönüştü',
+        body: 'Üst üste dört aralıklı tekrarı başarıyla geçen soru arşivinde "Öğrenildi" rozeti alır; dilediğinde serbest pratikte veya A4 PDF denemede yeniden çözebilirsin.',
+        rule: 'Günlük serini büyüt, 9:16 Story kartını paylaş'
+      }
+    ];
+
+    const stepButtons = document.querySelectorAll('.leitner-step');
+    const detailTitle = document.getElementById('detail-title');
+    const detailBody = document.getElementById('detail-body');
+    const detailRule = document.getElementById('detail-rule');
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stepButtons.forEach((b) => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        const item = leitnerData[Number(btn.dataset.step)];
+        detailTitle.textContent = item.title;
+        detailBody.textContent = item.body;
+        detailRule.textContent = item.rule;
+      });
+    });
+  </script>
 </body>
 </html>
