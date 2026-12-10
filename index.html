@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rövanş — YKS &amp; KPSS Akıllı Fotoğraflı Hata Defteri</title>
+  <style>
+    :root { --primary: #5B2EFF; --secondary: #8B5CF6; --accent: #FF8A00; --bg: #0F0B2B; --card: #1A1442; --text: #F5F3FF; --muted: #C4B5FD; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
+    .badge { display: inline-block; background: rgba(255,138,0,0.16); color: #FFB347; border: 1px solid rgba(255,138,0,0.4); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    h1 { font-size: 32px; margin: 14px 0 8px; }
+    p.lead { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    a.card { display: block; text-decoration: none; color: var(--text); background: var(--card); border: 1px solid rgba(139,92,246,0.28); border-radius: 16px; padding: 20px; transition: transform .15s, border-color .15s; }
+    a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card h2 { font-size: 18px; margin: 0 0 6px; color: #FFFFFF; }
+    .card p { font-size: 14px; margin: 0; color: var(--muted); }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: var(--muted); }
+    footer a { color: #FFB347; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">ASGEG Group · com.asgeggroup.rovans</span>
+    <h1>Rövanş — Kendini geç.</h1>
+    <p class="lead">YKS (TYT – AYT) ve KPSS öğrencileri için akıllı fotoğraflı hata defteri, bilimsel Leitner 5 Kutu aralıklı tekrar motoru, Odak Kronometresi ve 180 özgün yeni nesil sorulu Kapışma uygulaması.</p>
+    <div class="grid">
+      <a class="card" href="./gizlilik/">
+        <h2>KVKK &amp; Gizlilik Politikası</h2>
+        <p>Veri işleme, güvenlik, şifreleme, RLS ve kullanıcı hakları.</p>
+      </a>
+      <a class="card" href="./kosullar/">
+        <h2>Kullanım Koşulları</h2>
+        <p>Hizmet kapsamı, hibrit kullanım, topluluk ve telif kuralları.</p>
+      </a>
+      <a class="card" href="./hesap-sil/">
+        <h2>Hesap ve Veri Silme</h2>
+        <p>Hesabınızı ve bulut/cihaz verilerinizi kalıcı olarak silme adımları.</p>
+      </a>
+    </div>
+    <footer>
+      Geliştirici: <strong>ASGEG Group</strong> · İletişim: <a href="mailto:asgeggroup@gmail.com">asgeggroup@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
