@@ -2758,6 +2758,130 @@ summary:focus-visible {
   font-weight: 600;
 }
 
+/* Early Access Inline Form inside Final CTA Card */
+.early-badge {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFB547;
+  background: rgba(255, 138, 0, 0.16);
+  border: 1px solid rgba(255, 138, 0, 0.36);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.early-form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.early-exam-switch {
+  display: inline-flex;
+  justify-self: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.early-exam-btn {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 18px;
+  background: transparent;
+  color: #CFC9F2;
+  cursor: pointer;
+}
+
+.early-exam-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.early-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.early-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(167, 139, 250, 0.36);
+  background: rgba(11, 7, 32, 0.72);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+}
+
+.early-input::placeholder {
+  color: #9D95CE;
+}
+
+.early-input:focus {
+  outline: none;
+  border-color: #FF8A00;
+}
+
+.early-submit {
+  height: 48px;
+  white-space: nowrap;
+  padding: 0 22px;
+}
+
+.early-status {
+  margin: 0 !important;
+  min-height: 20px;
+  font-size: 13.5px !important;
+  font-weight: 600;
+}
+
+.early-status.is-ok {
+  color: #34D399 !important;
+}
+
+.early-status.is-error {
+  color: #FCA5A5 !important;
+}
+
+.early-status a {
+  color: #FFB547;
+  text-decoration: underline;
+}
+
+.early-privacy {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #9D95CE !important;
+}
+
+.early-play-alt {
+  margin-top: 18px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #CFC9F2;
+}
+
+.early-play-alt a {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .clean-feature-grid,
   .gateway-grid {
@@ -2910,7 +3034,21 @@ summary:focus-visible {
   }
 
   .final-cta-card {
-    padding: 32px 18px;
+    padding: 30px 18px;
+  }
+
+  .early-input-row {
+    flex-direction: column;
+  }
+
+  .early-input {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 48px;
+  }
+
+  .early-submit {
+    width: 100%;
   }
 
   .final-cta-card .btn {

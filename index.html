@@ -87,7 +87,7 @@
       </nav>
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
-        <a class="btn btn-primary btn-compact" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">İndir</a>
+        <a class="btn btn-primary btn-compact" href="#erken-erisim" style="white-space:nowrap;">Erken Kayıt</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
@@ -115,8 +115,8 @@
             Yapamadığın soruyu fotoğrafla, eski işareti gizle; bilimsel <strong>1-3-7-21 gün Leitner döngüsü</strong> unutulmadan hemen önce önüne getirsin.
           </p>
           <div class="hero-actions" id="indir">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">
-              Google Play'de İndir
+            <a class="btn btn-primary" href="#erken-erisim">
+              Android'de Dene · Erken Kayıt
             </a>
             <a class="btn btn-secondary" href="./mini-test/">
               10'lu Testi Dene →
@@ -281,14 +281,42 @@
       </div>
     </section>
 
-    <section class="final-cta-section">
+    <section class="final-cta-section" id="erken-erisim">
       <div class="container">
         <div class="final-cta-card">
-          <h2>İlk yanlışını bugün kalıcı nete çevir.</h2>
-          <p>Ücretsiz, reklamsız, çevrimdışı. YKS &amp; KPSS için Android'de hazır.</p>
-          <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">
-            Google Play'de Rövanş
-          </a>
+          <span class="early-badge">Android Kapalı Test &amp; Erken Erişim</span>
+          <h2>Android'de ilk sen dene.</h2>
+          <p>Google Play kapalı test davetiyeni ve yayın haberini almak için e-posta adresini bırak — kontenjan açılır açılmaz davet linkin gelsin.</p>
+
+          <form class="early-form" id="early-form" novalidate>
+            <div class="early-exam-switch" role="radiogroup" aria-label="Sınav tercihi">
+              <button type="button" class="early-exam-btn" data-exam="YKS" aria-pressed="true">YKS</button>
+              <button type="button" class="early-exam-btn" data-exam="KPSS" aria-pressed="false">KPSS</button>
+            </div>
+            <div class="early-input-row">
+              <input
+                type="email"
+                id="early-email"
+                class="early-input"
+                placeholder="Gmail veya e-posta adresin"
+                autocomplete="email"
+                inputmode="email"
+                required
+                aria-label="E-posta adresiniz"
+              />
+              <button type="submit" class="btn btn-accent early-submit" id="early-submit">
+                Erken Kayıt Ol
+              </button>
+            </div>
+            <p class="early-status" id="early-status" aria-live="polite"></p>
+            <p class="early-privacy">Sadece Rövanş Android test daveti ve lansman bildirimi için kullanılır · Spam yok.</p>
+          </form>
+
+          <div class="early-play-alt">
+            <span>Zaten kapalı testte misin?</span>
+            <a href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">Google Play'de aç →</a>
+          </div>
+
           <div class="final-cta-contact">
             <span>Yayınevi &amp; iş birliği: <a href="mailto:info@rovansapp.tr">info@rovansapp.tr</a></span>
             <span>·</span>
@@ -400,6 +428,74 @@
         p.setAttribute('aria-selected', 'true');
         lText.innerHTML = leitnerTexts[Number(p.dataset.step)];
       });
+    });
+
+    // Early Access / Android Closed Test Signup (Supabase RLS insert-only)
+    const EARLY_SB_URL = 'https://svflvrmbgxpdrnfulmrs.supabase.co';
+    const EARLY_SB_KEY = 'sb_publishable_90lucKpmxRhMc-0hniHu5g_3Rwh5cdA';
+    let selectedEarlyExam = 'YKS';
+    const earlyExamBtns = document.querySelectorAll('.early-exam-btn');
+    const earlyForm = document.getElementById('early-form');
+    const earlyEmail = document.getElementById('early-email');
+    const earlySubmit = document.getElementById('early-submit');
+    const earlyStatus = document.getElementById('early-status');
+
+    earlyExamBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        earlyExamBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        selectedEarlyExam = btn.dataset.exam;
+      });
+    });
+
+    earlyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = earlyEmail.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        earlyStatus.className = 'early-status is-error';
+        earlyStatus.textContent = 'Lütfen geçerli bir e-posta adresi gir.';
+        earlyEmail.focus();
+        return;
+      }
+
+      earlySubmit.disabled = true;
+      earlySubmit.textContent = 'Kaydediliyor...';
+      earlyStatus.className = 'early-status';
+      earlyStatus.textContent = '';
+
+      try {
+        const res = await fetch(`${EARLY_SB_URL}/rest/v1/early_access_leads`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': EARLY_SB_KEY,
+            'Authorization': `Bearer ${EARLY_SB_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            email,
+            exam_type: selectedEarlyExam,
+            source: 'rovansapp.tr'
+          })
+        });
+
+        if (res.ok || res.status === 201) {
+          earlyStatus.className = 'early-status is-ok';
+          earlyStatus.textContent = '✓ Harika! Erken erişim listesine eklendin. Test davetin e-postana gelecek.';
+          earlyEmail.value = '';
+        } else if (res.status === 409) {
+          earlyStatus.className = 'early-status is-ok';
+          earlyStatus.textContent = '✓ Bu e-posta zaten erken erişim listesinde kayıtlı!';
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (_) {
+        earlyStatus.className = 'early-status is-error';
+        earlyStatus.innerHTML = 'Şu an otomatik kayıt alınamadı — doğrudan <a href="mailto:destek@rovansapp.tr?subject=Rovans%20Android%20Erken%20Erisim&body=' + encodeURIComponent('Merhaba, Android kapalı test / erken erişim için kaydolmak istiyorum. Sınav: ' + selectedEarlyExam + ' / E-posta: ' + email) + '">destek@rovansapp.tr</a> adresine tek tıkla gönderebilirsin.';
+      } finally {
+        earlySubmit.disabled = false;
+        earlySubmit.textContent = 'Erken Kayıt Ol';
+      }
     });
   </script>
 </body>
