@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asgilerovasns.github.io/rovans-yasal/sitemap.xml
+Sitemap: https://rovansapp.tr/sitemap.xml
