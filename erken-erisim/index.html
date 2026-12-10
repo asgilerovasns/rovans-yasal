@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android Erken Erişim &amp; Kapalı Test Kaydı — Rövanş</title>
+  <meta name="description" content="Rövanş YKS ve KPSS akıllı hata defterini Android'de ilk deneyenlerden ol. Google Play kapalı test davetiyeni almak için e-posta adresini bırak." />
+  <link rel="canonical" href="https://rovansapp.tr/erken-erisim/" />
+  <meta property="og:title" content="Android Erken Erişim — Rövanş" />
+  <meta property="og:description" content="YKS & KPSS için reklamsız fotoğraflı hata defteri. Google Play kapalı test davetiyen için 10 saniyede erken kayıt ol." />
+  <meta property="og:image" content="https://rovansapp.tr/assets/og_cover.png" />
+  <meta property="og:url" content="https://rovansapp.tr/erken-erisim/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body class="home-clean">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Rövanş Ana Sayfa">
+        <img class="brand-wordmark logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="brand-tag">Kendini geç.</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="./" class="nav-active">Erken Erişim</a>
+        <a href="../net-hesapla/">Net Hesapla</a>
+        <a href="../mini-test/">10'lu Test</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobil menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="./">Android Erken Erişim</a>
+        <a href="../net-hesapla/">TYT / AYT / KPSS Net Hesaplayıcı</a>
+        <a href="../mini-test/">10 Şekilli Yeni Nesil Mini Test</a>
+        <a href="../blog/">Çalışma Rehberleri (Blog)</a>
+        <a href="../gizlilik/">KVKK ve Gizlilik Politikası</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="final-cta-section subpage-top" id="erken-erisim">
+      <div class="container">
+        <div class="subpage-crumb"><a href="../">← Ana Sayfa</a> <span>/</span> <span>Erken Erişim</span></div>
+
+        <div class="final-cta-card">
+          <span class="early-badge">Android Kapalı Test &amp; Erken Erişim</span>
+          <h1>Android'de ilk sen dene.</h1>
+          <p>Google Play kapalı test davetiyeni ve yayın haberini almak için Gmail veya e-posta adresini bırak — kontenjan açılır açılmaz davet linkin gelsin.</p>
+
+          <form class="early-form" id="early-form" novalidate>
+            <div class="early-exam-switch" role="radiogroup" aria-label="Sınav tercihi">
+              <button type="button" class="early-exam-btn" data-exam="YKS" aria-pressed="true">YKS</button>
+              <button type="button" class="early-exam-btn" data-exam="KPSS" aria-pressed="false">KPSS</button>
+            </div>
+            <div class="early-input-row">
+              <input
+                type="email"
+                id="early-email"
+                class="early-input"
+                placeholder="Gmail veya e-posta adresin"
+                autocomplete="email"
+                inputmode="email"
+                required
+                aria-label="E-posta adresiniz"
+              />
+              <button type="submit" class="btn btn-accent early-submit" id="early-submit">
+                Erken Kayıt Ol
+              </button>
+            </div>
+            <p class="early-status" id="early-status" aria-live="polite"></p>
+            <p class="early-privacy">Sadece Rövanş Android test daveti ve lansman bildirimi için kullanılır · Spam yok.</p>
+          </form>
+
+          <div class="early-play-alt">
+            <span>Zaten kapalı testte misin?</span>
+            <a href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">Google Play'de aç →</a>
+          </div>
+
+          <div class="final-cta-contact">
+            <span>Destek: <a href="mailto:destek@rovansapp.tr">destek@rovansapp.tr</a></span>
+            <span>·</span>
+            <span>İş birliği: <a href="mailto:info@rovansapp.tr">info@rovansapp.tr</a></span>
+          </div>
+        </div>
+
+        <div class="gateway-grid" style="margin-top:28px;">
+          <a class="gateway-card" href="../mini-test/">
+            <span class="gateway-icon" aria-hidden="true">📐</span>
+            <div>
+              <h3>10 Şekilli Mini Test</h3>
+              <p>Davetini beklerken hemen 10 yeni nesil soru çöz.</p>
+            </div>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="gateway-card" href="../net-hesapla/">
+            <span class="gateway-icon" aria-hidden="true">📊</span>
+            <div>
+              <h3>Net Hesaplayıcı</h3>
+              <p>TYT, AYT ve KPSS netini ve ham puanını hesapla.</p>
+            </div>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="gateway-card" href="../blog/">
+            <span class="gateway-icon" aria-hidden="true">📚</span>
+            <div>
+              <h3>Çalışma Rehberleri</h3>
+              <p>Leitner tekrar tekniği ve 30 günlük net planı.</p>
+            </div>
+            <span class="gateway-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="footer-meta">© 2026 ASGEG Group</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Ana Sayfa</a>
+        <a href="../net-hesapla/">Net Hesapla</a>
+        <a href="../mini-test/">10'lu Test</a>
+        <a href="../blog/">Blog</a>
+        <a href="../gizlilik/">Gizlilik</a>
+        <a href="https://instagram.com/rovansapp.tr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const EARLY_SB_URL = 'https://svflvrmbgxpdrnfulmrs.supabase.co';
+    const EARLY_SB_KEY = 'sb_publishable_90lucKpmxRhMc-0hniHu5g_3Rwh5cdA';
+    let selectedEarlyExam = 'YKS';
+    const earlyExamBtns = document.querySelectorAll('.early-exam-btn');
+    const earlyForm = document.getElementById('early-form');
+    const earlyEmail = document.getElementById('early-email');
+    const earlySubmit = document.getElementById('early-submit');
+    const earlyStatus = document.getElementById('early-status');
+
+    earlyExamBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        earlyExamBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        selectedEarlyExam = btn.dataset.exam;
+      });
+    });
+
+    earlyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = earlyEmail.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        earlyStatus.className = 'early-status is-error';
+        earlyStatus.textContent = 'Lütfen geçerli bir e-posta adresi gir.';
+        earlyEmail.focus();
+        return;
+      }
+
+      earlySubmit.disabled = true;
+      earlySubmit.textContent = 'Kaydediliyor...';
+      earlyStatus.className = 'early-status';
+      earlyStatus.textContent = '';
+
+      try {
+        const res = await fetch(`${EARLY_SB_URL}/rest/v1/early_access_leads`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': EARLY_SB_KEY,
+            'Authorization': `Bearer ${EARLY_SB_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            email,
+            exam_type: selectedEarlyExam,
+            source: 'rovansapp.tr/erken-erisim'
+          })
+        });
+
+        if (res.ok || res.status === 201) {
+          earlyStatus.className = 'early-status is-ok';
+          earlyStatus.textContent = '✓ Harika! Erken erişim listesine eklendin. Test davetin e-postana gelecek.';
+          earlyEmail.value = '';
+        } else if (res.status === 409) {
+          earlyStatus.className = 'early-status is-ok';
+          earlyStatus.textContent = '✓ Bu e-posta zaten erken erişim listesinde kayıtlı!';
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (_) {
+        earlyStatus.className = 'early-status is-error';
+        earlyStatus.innerHTML = 'Şu an otomatik kayıt alınamadı — doğrudan <a href="mailto:destek@rovansapp.tr?subject=Rovans%20Android%20Erken%20Erisim&body=' + encodeURIComponent('Merhaba, Android kapalı test / erken erişim için kaydolmak istiyorum. Sınav: ' + selectedEarlyExam + ' / E-posta: ' + email) + '">destek@rovansapp.tr</a> adresine tek tıkla gönderebilirsin.';
+      } finally {
+        earlySubmit.disabled = false;
+        earlySubmit.textContent = 'Erken Kayıt Ol';
+      }
+    });
+  </script>
+</body>
+</html>

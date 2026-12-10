@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://rovansapp.tr/erken-erisim/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://rovansapp.tr/net-hesapla/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
