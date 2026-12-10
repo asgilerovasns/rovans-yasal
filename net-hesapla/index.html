@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TYT, AYT ve KPSS Net Hesaplayıcı 2027 — Rövanş</title>
+  <meta name="description" content="ÖSYM 4 yanlış 1 doğru kuralıyla ücretsiz TYT, AYT Sayısal, AYT Eşit Ağırlık ve KPSS GY-GK net ve tahmini ham puan hesaplayıcı. Canlı YKS ve KPSS 2027 geri sayımı." />
+  <link rel="canonical" href="https://rovansapp.tr/net-hesapla/" />
+  <meta property="og:title" content="TYT, AYT ve KPSS Net Hesaplayıcı — Rövanş" />
+  <meta property="og:description" content="Ders bazlı netini ve yaklaşık ham puanını saniyede hesapla, yanlışlarını Rövanş ile kalıcı nete çevir." />
+  <meta property="og:image" content="https://rovansapp.tr/assets/og_cover.png" />
+  <meta property="og:url" content="https://rovansapp.tr/net-hesapla/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rövanş TYT, AYT ve KPSS Net Hesaplayıcı",
+    "url": "https://rovansapp.tr/net-hesapla/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": "tr",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+    "publisher": { "@type": "Organization", "name": "ASGEG Group", "email": "info@rovansapp.tr" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Rövanş Ana Sayfa">
+        <img class="brand-wordmark logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="brand-tag">Kendini geç.</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="./" class="nav-active">Net Hesapla</a>
+        <a href="../mini-test/">10'lu Test</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#sss">SSS</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
+        <a class="btn btn-primary btn-compact" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">İndir</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobil menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="./">TYT / AYT / KPSS Net Hesaplayıcı</a>
+        <a href="../mini-test/">10 Şekilli Yeni Nesil Mini Test</a>
+        <a href="../blog/">Çalışma Rehberleri (Blog)</a>
+        <a href="../#sss">Sıkça Sorulan Sorular</a>
+        <a href="../gizlilik/">KVKK ve Gizlilik Politikası</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="calc-section subpage-top" id="net-hesapla">
+      <div class="container">
+        <div class="subpage-crumb"><a href="../">← Ana Sayfa</a> <span>/</span> <span>Net Hesaplayıcı</span></div>
+        <div class="calc-header">
+          <div class="section-intro">
+            <h1>TYT, AYT ve KPSS Net Hesaplayıcı</h1>
+            <p>
+              ÖSYM'nin <strong>4 yanlış 1 doğruyu götürür</strong> kuralıyla ders bazlı netini ve tahmini ham puanını anında hesapla.
+            </p>
+          </div>
+          <div class="calc-tabs" role="tablist" aria-label="Sınav türü seçimi">
+            <button type="button" class="calc-tab" role="tab" aria-selected="true" data-exam="tyt">TYT (120)</button>
+            <button type="button" class="calc-tab" role="tab" aria-selected="false" data-exam="ayt-say">AYT Sayısal</button>
+            <button type="button" class="calc-tab" role="tab" aria-selected="false" data-exam="ayt-ea">AYT EA</button>
+            <button type="button" class="calc-tab" role="tab" aria-selected="false" data-exam="kpss">KPSS GY-GK</button>
+          </div>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-table">
+            <div class="calc-row-head">
+              <span>Ders / Test</span>
+              <span style="text-align:center;">Doğru</span>
+              <span style="text-align:center;">Yanlış</span>
+              <span style="text-align:center;">Net</span>
+            </div>
+            <div id="calc-rows"></div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="calc-summary-kicker" id="calc-exam-label">TYT Net ve Puan Özeti</div>
+            <div class="calc-big-grid">
+              <div class="calc-metric">
+                <div class="calc-metric-val" id="calc-total-net">0,00</div>
+                <div class="calc-metric-lbl" id="calc-total-max">Toplam Net / 120</div>
+              </div>
+              <div class="calc-metric">
+                <div class="calc-metric-val" id="calc-est-score">100,0</div>
+                <div class="calc-metric-lbl" id="calc-score-lbl">Yaklaşık Ham Puan</div>
+              </div>
+            </div>
+            <div class="calc-bars" id="calc-bars"></div>
+            <p class="calc-footnote" id="calc-footnote">
+              * ÖSYM 4 yanlış = 1 doğru kuralı uygulanır. Standart sapma ve OBP dahil değildir; güncel deneme takibi için referans değeridir.
+            </p>
+            <div class="calc-actions">
+              <a class="btn btn-accent btn-compact" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">Yanlışları Rövanş'a at</a>
+              <button type="button" class="btn btn-secondary btn-compact" id="calc-reset">Sıfırla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-section" id="geri-sayim" aria-label="YKS ve KPSS canlı geri sayım">
+      <div class="container">
+        <div class="countdown-grid">
+          <div class="countdown-card">
+            <div>
+              <div class="cd-kicker">YKS Canlı Sayaç</div>
+              <div class="cd-title" id="yks-title">YKS 2027 (TYT – AYT)</div>
+              <div class="cd-sub" id="yks-date-label">Tahmini oturum: 19 Haziran 2027 · 10:15</div>
+            </div>
+            <div class="cd-units" aria-live="off">
+              <div class="cd-box"><div class="cd-num" id="yks-d">--</div><div class="cd-lbl">Gün</div></div>
+              <div class="cd-box"><div class="cd-num" id="yks-h">--</div><div class="cd-lbl">Saat</div></div>
+              <div class="cd-box"><div class="cd-num" id="yks-m">--</div><div class="cd-lbl">Dk</div></div>
+              <div class="cd-box"><div class="cd-num" id="yks-s">--</div><div class="cd-lbl">Sn</div></div>
+            </div>
+          </div>
+
+          <div class="countdown-card countdown-card-kpss">
+            <div>
+              <div class="cd-kicker">KPSS Canlı Sayaç</div>
+              <div class="cd-title" id="kpss-title">KPSS Lisans 2027 (GY – GK)</div>
+              <div class="cd-sub" id="kpss-date-label">Tahmini oturum: 18 Temmuz 2027 · 10:15</div>
+            </div>
+            <div class="cd-units" aria-live="off">
+              <div class="cd-box"><div class="cd-num" id="kpss-d">--</div><div class="cd-lbl">Gün</div></div>
+              <div class="cd-box"><div class="cd-num" id="kpss-h">--</div><div class="cd-lbl">Saat</div></div>
+              <div class="cd-box"><div class="cd-num" id="kpss-m">--</div><div class="cd-lbl">Dk</div></div>
+              <div class="cd-box"><div class="cd-num" id="kpss-s">--</div><div class="cd-lbl">Sn</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="footer-meta">© 2026 ASGEG Group · com.asgeggroup.rovans</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Ana Sayfa</a>
+        <a href="../mini-test/">10'lu Mini Test</a>
+        <a href="../blog/">Blog &amp; Rehberler</a>
+        <a href="../gizlilik/">Gizlilik</a>
+        <a href="../kosullar/">Koşullar</a>
+        <a href="https://instagram.com/rovansapp.tr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function nextExamDate(monthIndex, day, hour, minute) {
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, monthIndex, day, hour, minute, 0);
+      if (target.getTime() <= now.getTime()) {
+        year += 1;
+        target = new Date(year, monthIndex, day, hour, minute, 0);
+      }
+      return target;
+    }
+    const yksTarget = nextExamDate(5, 19, 10, 15);
+    const kpssTarget = nextExamDate(6, 18, 10, 15);
+    document.getElementById('yks-title').textContent = `YKS ${yksTarget.getFullYear()} (TYT – AYT)`;
+    document.getElementById('yks-date-label').textContent = `Tahmini oturum: 19 Haziran ${yksTarget.getFullYear()} · 10:15`;
+    document.getElementById('kpss-title').textContent = `KPSS Lisans ${kpssTarget.getFullYear()} (GY – GK)`;
+    document.getElementById('kpss-date-label').textContent = `Tahmini oturum: 18 Temmuz ${kpssTarget.getFullYear()} · 10:15`;
+
+    function updateCountdown(target, prefix) {
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById(`${prefix}-d`).textContent = String(Math.floor(diff / 86400000));
+      document.getElementById(`${prefix}-h`).textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById(`${prefix}-m`).textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById(`${prefix}-s`).textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    function tickAll() { updateCountdown(yksTarget, 'yks'); updateCountdown(kpssTarget, 'kpss'); }
+    tickAll();
+    setInterval(tickAll, 1000);
+
+    const examConfigs = {
+      tyt: {
+        label: 'TYT Net ve Puan Özeti',
+        maxTotal: 120,
+        scoreLbl: 'Yaklaşık TYT Ham Puanı',
+        footnote: '* ÖSYM 4 yanlış = 1 doğru kuralı uygulanır. OBP ve yıllık standart sapma hariç yaklaşık referans puandır.',
+        subjects: [
+          { id: 'tr', name: 'Türkçe', max: 40, coeff: 3.3, defD: 32, defY: 5 },
+          { id: 'sos', name: 'Sosyal Bilimler', max: 20, coeff: 3.4, defD: 15, defY: 3 },
+          { id: 'mat', name: 'Temel Matematik', max: 40, coeff: 3.3, defD: 27, defY: 6 },
+          { id: 'fen', name: 'Fen Bilimleri', max: 20, coeff: 3.4, defD: 14, defY: 4 }
+        ],
+        calcScore: (nets) => Math.min(500, Math.max(100, 100 + nets.tr * 3.3 + nets.sos * 3.4 + nets.mat * 3.3 + nets.fen * 3.4))
+      },
+      'ayt-say': {
+        label: 'AYT Sayısal Net Özeti',
+        maxTotal: 80,
+        scoreLbl: 'Tahmini AYT Katkısı (/300)',
+        footnote: '* Yalnızca 80 soruluk AYT Sayısal testi üzerinden (4 yanlış = 1 doğru) ham katkı hesaplanır.',
+        subjects: [
+          { id: 'mat', name: 'AYT Matematik', max: 40, coeff: 3.0, defD: 30, defY: 4 },
+          { id: 'fiz', name: 'Fizik', max: 14, coeff: 2.85, defD: 10, defY: 2 },
+          { id: 'kim', name: 'Kimya', max: 13, coeff: 3.07, defD: 10, defY: 1 },
+          { id: 'biy', name: 'Biyoloji', max: 13, coeff: 3.07, defD: 9, defY: 2 }
+        ],
+        calcScore: (nets) => Math.min(300, Math.max(0, nets.mat * 3.0 + nets.fiz * 2.85 + nets.kim * 3.07 + nets.biy * 3.07))
+      },
+      'ayt-ea': {
+        label: 'AYT Eşit Ağırlık Net Özeti',
+        maxTotal: 80,
+        scoreLbl: 'Tahmini AYT Katkısı (/300)',
+        footnote: '* Yalnızca 80 soruluk AYT Eşit Ağırlık testi üzerinden (4 yanlış = 1 doğru) ham katkı hesaplanır.',
+        subjects: [
+          { id: 'mat', name: 'AYT Matematik', max: 40, coeff: 3.0, defD: 28, defY: 5 },
+          { id: 'edb', name: 'Türk Dili ve Edebiyatı', max: 24, coeff: 3.0, defD: 19, defY: 3 },
+          { id: 'tar', name: 'Tarih-1', max: 10, coeff: 2.8, defD: 8, defY: 1 },
+          { id: 'cog', name: 'Coğrafya-1', max: 6, coeff: 3.33, defD: 5, defY: 0 }
+        ],
+        calcScore: (nets) => Math.min(300, Math.max(0, nets.mat * 3.0 + nets.edb * 3.0 + nets.tar * 2.8 + nets.cog * 3.33))
+      },
+      kpss: {
+        label: 'KPSS GY-GK Net ve P3 Özeti',
+        maxTotal: 120,
+        scoreLbl: 'Yaklaşık KPSS P3 Puanı',
+        footnote: '* KPSS 4 yanlış = 1 doğru kuralı uygulanır. Yıllık ortalama ve standart sapmaya göre ±2 puan değişebilir.',
+        subjects: [
+          { id: 'tr', name: 'Türkçe (GY)', max: 30, coeff: 0.4, defD: 24, defY: 4 },
+          { id: 'mat', name: 'Matematik (GY)', max: 30, coeff: 0.4, defD: 22, defY: 3 },
+          { id: 'tar', name: 'Tarih (GK)', max: 27, coeff: 0.4, defD: 21, defY: 4 },
+          { id: 'cog', name: 'Coğrafya (GK)', max: 18, coeff: 0.4, defD: 15, defY: 2 },
+          { id: 'vat', name: 'Vatandaşlık & Güncel', max: 15, coeff: 0.4, defD: 11, defY: 2 }
+        ],
+        calcScore: (nets) => Math.min(100, Math.max(40, 52 + (nets.tr + nets.mat + nets.tar + nets.cog + nets.vat) * 0.4))
+      }
+    };
+
+    let currentCalcExam = 'tyt';
+    const calcState = {};
+    Object.keys(examConfigs).forEach((k) => {
+      calcState[k] = {};
+      examConfigs[k].subjects.forEach((s) => { calcState[k][s.id] = { d: s.defD, y: s.defY }; });
+    });
+
+    const calcRowsEl = document.getElementById('calc-rows');
+    const calcBarsEl = document.getElementById('calc-bars');
+    const calcTotalNetEl = document.getElementById('calc-total-net');
+    const calcTotalMaxEl = document.getElementById('calc-total-max');
+    const calcEstScoreEl = document.getElementById('calc-est-score');
+    const calcScoreLblEl = document.getElementById('calc-score-lbl');
+    const calcExamLblEl = document.getElementById('calc-exam-label');
+    const calcFootnoteEl = document.getElementById('calc-footnote');
+
+    function fmtTr(num, digits = 2) { return num.toFixed(digits).replace('.', ','); }
+
+    function updateCalcSummary() {
+      const cfg = examConfigs[currentCalcExam];
+      const state = calcState[currentCalcExam];
+      const nets = {};
+      let totalNet = 0;
+
+      cfg.subjects.forEach((s) => {
+        const entry = state[s.id];
+        const net = entry.d - entry.y * 0.25;
+        nets[s.id] = net;
+        totalNet += net;
+        const pill = document.getElementById(`net-pill-${s.id}`);
+        if (pill) pill.textContent = fmtTr(net, 2);
+      });
+
+      calcTotalNetEl.textContent = fmtTr(totalNet, 2);
+      calcTotalMaxEl.textContent = `Toplam Net / ${cfg.maxTotal}`;
+      calcEstScoreEl.textContent = fmtTr(cfg.calcScore(nets), 1);
+      calcScoreLblEl.textContent = cfg.scoreLbl;
+      calcExamLblEl.textContent = cfg.label;
+      calcFootnoteEl.textContent = cfg.footnote;
+
+      calcBarsEl.innerHTML = '';
+      cfg.subjects.forEach((s) => {
+        const net = nets[s.id];
+        const pct = Math.max(0, Math.min(100, (net / s.max) * 100));
+        const row = document.createElement('div');
+        row.className = 'calc-bar-row';
+        row.innerHTML = `
+          <div class="calc-bar-top"><span>${s.name}</span><strong>${fmtTr(net, 2)} / ${s.max}</strong></div>
+          <div class="calc-bar-track"><div class="calc-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+        `;
+        calcBarsEl.appendChild(row);
+      });
+    }
+
+    function renderCalcRows() {
+      const cfg = examConfigs[currentCalcExam];
+      const state = calcState[currentCalcExam];
+      calcRowsEl.innerHTML = '';
+      cfg.subjects.forEach((s) => {
+        const entry = state[s.id];
+        const row = document.createElement('div');
+        row.className = 'calc-row';
+        row.innerHTML = `
+          <div>
+            <div class="calc-subj-name">${s.name}</div>
+            <div class="calc-subj-max">${s.max} soru</div>
+          </div>
+          <input class="calc-input" type="number" min="0" max="${s.max}" value="${entry.d}" aria-label="${s.name} doğru sayısı" data-id="${s.id}" data-kind="d" />
+          <input class="calc-input" type="number" min="0" max="${s.max}" value="${entry.y}" aria-label="${s.name} yanlış sayısı" data-id="${s.id}" data-kind="y" />
+          <div class="calc-net-pill" id="net-pill-${s.id}">${fmtTr(entry.d - entry.y * 0.25, 2)}</div>
+        `;
+        calcRowsEl.appendChild(row);
+      });
+
+      calcRowsEl.querySelectorAll('.calc-input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const id = inp.dataset.id;
+          const kind = inp.dataset.kind;
+          const subj = cfg.subjects.find((x) => x.id === id);
+          let val = parseInt(inp.value, 10);
+          if (isNaN(val) || val < 0) val = 0;
+          if (val > subj.max) val = subj.max;
+          state[id][kind] = val;
+          const other = kind === 'd' ? 'y' : 'd';
+          if (state[id].d + state[id].y > subj.max) {
+            state[id][other] = Math.max(0, subj.max - val);
+            const otherInput = calcRowsEl.querySelector(`.calc-input[data-id="${id}"][data-kind="${other}"]`);
+            if (otherInput) otherInput.value = String(state[id][other]);
+          }
+          inp.value = String(val);
+          updateCalcSummary();
+        });
+      });
+
+      updateCalcSummary();
+    }
+
+    document.querySelectorAll('.calc-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.calc-tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        currentCalcExam = tab.dataset.exam;
+        renderCalcRows();
+      });
+    });
+
+    document.getElementById('calc-reset').addEventListener('click', () => {
+      const cfg = examConfigs[currentCalcExam];
+      cfg.subjects.forEach((s) => { calcState[currentCalcExam][s.id] = { d: 0, y: 0 }; });
+      renderCalcRows();
+    });
+    renderCalcRows();
+  </script>
+</body>
+</html>

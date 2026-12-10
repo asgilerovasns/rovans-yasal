@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 Şekilli Yeni Nesil Mini Test (TYT, AYT, KPSS) — Rövanş</title>
+  <meta name="description" content="TYT, AYT ve KPSS için 10 özgün şekilli yeni nesil soruyu anında çöz, adım adım çözümünü gör, 1080x1080 PNG skor kartını indir ve canlı karalama tahtasını dene." />
+  <link rel="canonical" href="https://rovansapp.tr/mini-test/" />
+  <meta property="og:title" content="10 Şekilli Yeni Nesil Mini Test — Rövanş" />
+  <meta property="og:description" content="TYT, AYT ve KPSS için 10 özgün şekilli yeni nesil soruyu çöz ve paylaşılabilir skor kartını indir." />
+  <meta property="og:image" content="https://rovansapp.tr/assets/og_cover.png" />
+  <meta property="og:url" content="https://rovansapp.tr/mini-test/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Rövanş Ana Sayfa">
+        <img class="brand-wordmark logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="brand-tag">Kendini geç.</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="../net-hesapla/">Net Hesapla</a>
+        <a href="./" class="nav-active">10'lu Test</a>
+        <a href="../blog/">Blog</a>
+        <a href="../#sss">SSS</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
+        <a class="btn btn-primary btn-compact" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">İndir</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobil menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="../net-hesapla/">TYT / AYT / KPSS Net Hesaplayıcı</a>
+        <a href="./">10 Şekilli Yeni Nesil Mini Test</a>
+        <a href="../blog/">Çalışma Rehberleri (Blog)</a>
+        <a href="../#sss">Sıkça Sorulan Sorular</a>
+        <a href="../gizlilik/">KVKK ve Gizlilik Politikası</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="demo-section subpage-top" id="ornek-soru">
+      <div class="container">
+        <div class="subpage-crumb"><a href="../">← Ana Sayfa</a> <span>/</span> <span>10'lu Mini Test</span></div>
+        <div class="demo-header">
+          <div class="section-intro">
+            <h1>10 Şekilli Yeni Nesil Mini Rövanş Testi</h1>
+            <p>
+              Rövanş havuzundaki özgün, 5 şıklı ve çözümlü şekilli sorulardan 10 tanesini çöz;
+              bitirdiğinde <strong>Skor Kartını (PNG)</strong> indir.
+            </p>
+          </div>
+          <div class="demo-tabs" role="tablist" aria-label="Sınav filtresi">
+            <button type="button" class="demo-tab" role="tab" aria-selected="true" data-filter="ALL">Tümü (10)</button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-filter="TYT">TYT (4)</button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-filter="AYT">AYT (3)</button>
+            <button type="button" class="demo-tab" role="tab" aria-selected="false" data-filter="KPSS">KPSS (3)</button>
+          </div>
+        </div>
+
+        <div class="demo-toolbar">
+          <div class="demo-scoreboard" aria-live="polite">
+            <span class="score-pill" id="demo-counter">Soru 1 / 10</span>
+            <span class="score-pill score-pill-good" id="demo-correct-pill">Doğru: 0</span>
+            <span class="score-pill score-pill-bad" id="demo-wrong-pill">Yanlış: 0</span>
+            <span class="score-pill" id="demo-net-pill">Net: 0,00</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-compact" id="demo-reset-btn">Sıfırla</button>
+            <button type="button" class="btn btn-primary btn-compact" id="demo-card-btn">Skor Kartı (PNG)</button>
+          </div>
+        </div>
+
+        <div class="demo-progress-bar" aria-hidden="true">
+          <div class="demo-progress-fill" id="demo-progress-fill" style="width: 10%;"></div>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-figure-box">
+            <div class="demo-meta-row">
+              <span class="demo-badge" id="demo-exam-badge">TYT · Geometri</span>
+              <span class="demo-badge demo-badge-amber" id="demo-topic-badge">Üçgende Açı &amp; Benzerlik</span>
+            </div>
+            <div class="demo-svg-stage" id="demo-svg-stage" aria-label="Soru şekli"></div>
+          </div>
+          <div>
+            <p class="demo-prompt" id="demo-prompt"></p>
+            <div class="demo-options" id="demo-options"></div>
+            <div class="demo-solution" id="demo-solution" aria-live="polite"></div>
+            <div class="demo-nav-row">
+              <div class="demo-dots" id="demo-dots" aria-label="Soru numaraları"></div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-secondary btn-compact" id="demo-prev-btn">← Önceki</button>
+                <button type="button" class="btn btn-primary btn-compact" id="demo-next-btn">Sonraki →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-finish-card" id="demo-finish-card" hidden>
+          <div>
+            <h3 id="demo-finish-title">Mini Rövanş tamamlandı!</h3>
+            <p id="demo-finish-sub">Sonucunu 1080×1080 skor kartı olarak indirip paylaşabilirsin.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" id="demo-finish-download">Skor Kartını İndir (PNG)</button>
+            <a class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">240 Soruluk Uygulamayı İndir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="playground-section" id="canli-dene">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Canlı Karalama Tahtası &amp; Rövanş Kartı</h2>
+          <p>Uygulamadaki bölünmüş karalama tahtasını ve Leitner tekrar kartlarını burada test et.</p>
+        </div>
+
+        <div class="playground-grid">
+          <div class="play-card">
+            <div class="play-card-head">
+              <div>
+                <div class="play-kicker">Bölünmüş Karalama Tahtası</div>
+                <h3>Kağıt-kalem aramadan çiz, çöz</h3>
+              </div>
+              <button type="button" class="scratch-tool-btn" id="scratch-sol-btn">Çözümü Göster</button>
+            </div>
+            <div class="scratch-problem">
+              <strong>TYT Geometri:</strong> Dik kenarları <strong>6 cm</strong> ve <strong>8 cm</strong> olan ABC dik üçgeninin hipotenüs uzunluğu ve alanı kaçtır?
+            </div>
+            <div class="scratch-toolbar">
+              <div class="scratch-colors" role="group" aria-label="Kalem rengi">
+                <button type="button" class="swatch-btn" style="background:#5B2EFF;" data-color="#5B2EFF" aria-pressed="true" aria-label="Mor kalem"></button>
+                <button type="button" class="swatch-btn" style="background:#FF8A00;" data-color="#FF8A00" aria-pressed="false" aria-label="Turuncu kalem"></button>
+                <button type="button" class="swatch-btn" style="background:#0F0B2B;" data-color="#0F0B2B" aria-pressed="false" aria-label="Siyah kalem"></button>
+                <button type="button" class="scratch-tool-btn" id="scratch-eraser" aria-pressed="false">Silgi</button>
+              </div>
+              <button type="button" class="scratch-tool-btn" id="scratch-clear">Temizle</button>
+            </div>
+            <div class="scratch-canvas-wrap">
+              <canvas id="scratch-canvas" class="scratch-canvas" width="540" height="240" aria-label="İnteraktif karalama tahtası"></canvas>
+            </div>
+            <div class="scratch-sol" id="scratch-sol">
+              <strong>Çözüm:</strong> 6–8–10 özel dik üçgeninden hipotenüs <strong>|AC| = 10 cm</strong>; alan = (6 × 8) / 2 = <strong>24 cm²</strong>.
+            </div>
+          </div>
+
+          <div class="play-card">
+            <div class="play-card-head">
+              <div>
+                <div class="play-kicker">İnteraktif Rövanş Kartı</div>
+                <h3>Bugünkü Rövanş Simülatörü</h3>
+              </div>
+              <span class="demo-badge demo-badge-amber" id="sim-streak">🔥 7 Gün Seri</span>
+            </div>
+            <div class="sim-boxes" aria-label="Canlı Leitner kutu sayaçları">
+              <div class="sim-box" id="sim-b1"><div class="sim-box-lbl">1. Gün</div><div class="sim-box-val" id="sim-v1">4</div></div>
+              <div class="sim-box" id="sim-b2"><div class="sim-box-lbl">3. Gün</div><div class="sim-box-val" id="sim-v2">6</div></div>
+              <div class="sim-box" id="sim-b3"><div class="sim-box-lbl">7. Gün</div><div class="sim-box-val" id="sim-v3">9</div></div>
+              <div class="sim-box" id="sim-b4"><div class="sim-box-lbl">21. Gün</div><div class="sim-box-val" id="sim-v4">18</div></div>
+            </div>
+            <div class="sim-q-box">
+              <div class="sim-q-top">
+                <span class="demo-badge" id="sim-subj">TYT Matematik · Problemler</span>
+                <span class="demo-badge demo-badge-amber" id="sim-reason">Dikkat Hatası</span>
+              </div>
+              <p class="sim-q-text" id="sim-q-text"></p>
+              <button type="button" class="scratch-tool-btn" id="sim-toggle-note" style="justify-self:start;">Çözüm notunu göster</button>
+              <div class="sim-note-box" id="sim-note-box" hidden>
+                <strong>Çözüm Notun</strong>
+                <span id="sim-note-text"></span>
+              </div>
+              <div class="sim-actions">
+                <button type="button" class="sim-btn-fail" id="sim-fail-btn">Tekrar takıldım · Yarın</button>
+                <button type="button" class="sim-btn-pass" id="sim-pass-btn">Çözdüm ✓ · Üst kutu</button>
+              </div>
+              <div class="sim-toast" id="sim-toast" aria-live="polite">Kartı test etmek için butonlara tıkla!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="footer-meta">© 2026 ASGEG Group · com.asgeggroup.rovans</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Ana Sayfa</a>
+        <a href="../net-hesapla/">Net Hesaplayıcı</a>
+        <a href="../blog/">Blog &amp; Rehberler</a>
+        <a href="../gizlilik/">Gizlilik</a>
+        <a href="../kosullar/">Koşullar</a>
+        <a href="https://instagram.com/rovansapp.tr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function fmtTr(num, digits = 2) { return num.toFixed(digits).replace('.', ','); }
+
+    const demoQuestions = [
+      {
+        id: 'q1', group: 'TYT', exam: 'TYT · Geometri', topic: 'Üçgende Açı & Benzerlik',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><polygon points="90,225 395,225 225,45" fill="#F7F5FF" stroke="#0F0B2B" stroke-width="2.6" stroke-linejoin="round"/><line x1="158" y1="135" x2="310" y2="135" stroke="#5B2EFF" stroke-width="2.6"/><polyline points="224,129 234,135 224,141" fill="none" stroke="#5B2EFF" stroke-width="2.2"/><polyline points="236,219 246,225 236,231" fill="none" stroke="#0F0B2B" stroke-width="2.2"/><text x="220" y="34" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="#0F0B2B">A</text><text x="72" y="232" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="#0F0B2B">B</text><text x="403" y="232" font-family="Poppins,sans-serif" font-size="16" font-weight="700" fill="#0F0B2B">C</text><text x="136" y="139" font-family="Poppins,sans-serif" font-size="15" font-weight="700" fill="#5B2EFF">D</text><text x="318" y="139" font-family="Poppins,sans-serif" font-size="15" font-weight="700" fill="#5B2EFF">E</text><text x="178" y="92" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">6 cm</text><text x="108" y="188" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">4 cm</text><text x="224" y="124" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#5B2EFF">9 cm</text><text x="226" y="249" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#B45309">x = ?</text><text x="342" y="42" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">[DE] // [BC]</text></svg>`,
+        prompt: 'Bir mimar, üçgen biçimindeki çatı maketinde zemine paralel [DE] destek kirişi yerleştiriyor. Şekilde [DE] // [BC], |AD| = 6 cm, |DB| = 4 cm ve |DE| = 9 cm olduğuna göre taban kirişi |BC| = x kaç cm\'dir?',
+        options: ['12', '13,5', '15', '16', '18'], correctIndex: 2,
+        solution: 'Temel benzerlik teoremine göre |AD| / |AB| = |DE| / |BC| olur. |AB| = 6 + 4 = 10 cm olduğundan 6 / 10 = 9 / x ⇒ 6x = 90 ⇒ x = 15 cm bulunur.'
+      },
+      {
+        id: 'q2', group: 'TYT', exam: 'TYT · Matematik', topic: 'Kesir & Oran Problemleri',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><rect x="85" y="45" width="110" height="175" rx="10" fill="#F7F5FF" stroke="#0F0B2B" stroke-width="2.4"/><rect x="87" y="80" width="106" height="138" rx="6" fill="#5B2EFF" fill-opacity="0.22"/><line x1="85" y1="80" x2="195" y2="80" stroke="#5B2EFF" stroke-width="2"/><line x1="85" y1="115" x2="195" y2="115" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="5,4"/><line x1="85" y1="150" x2="195" y2="150" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="5,4"/><line x1="85" y1="185" x2="195" y2="185" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="5,4"/><text x="140" y="244" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">A Deposu (48 L)</text><text x="140" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#5B2EFF">5 Eşit Bölme</text><rect x="285" y="45" width="110" height="175" rx="10" fill="#F7F5FF" stroke="#0F0B2B" stroke-width="2.4"/><rect x="287" y="162" width="106" height="56" rx="6" fill="#FF8A00" fill-opacity="0.28"/><line x1="285" y1="103" x2="395" y2="103" stroke="#8B5CF6" stroke-width="1.4" stroke-dasharray="5,4"/><line x1="285" y1="162" x2="395" y2="162" stroke="#FF8A00" stroke-width="2"/><text x="340" y="244" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">B Deposu (? L)</text><text x="340" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">3 Eşit Bölme</text><text x="240" y="138" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#433E63">Eşit Hacim</text></svg>`,
+        prompt: 'Eşit toplam hacme sahip A deposu 5 eşit bölmeye, B deposu 3 eşit bölmeye ayrılmıştır. A deposunun 4 bölmesi doluyken içinde 48 litre su vardır. B deposunun 1 bölmesi dolu olduğuna göre A\'dan B\'ye kaç litre su aktarılırsa iki depodaki su miktarı eşitlenir?',
+        options: ['12', '14', '16', '18', '20'], correctIndex: 1,
+        solution: 'A\'nın 4/5\'i 48 L ise tam kapasite 48 × 5 / 4 = 60 L\'dir. B\'nin 1/3\'ü dolu olduğundan B\'de 60 / 3 = 20 L su vardır. Toplam su 48 + 20 = 68 L, eşitlendiğinde her biri 34 L olur. Aktarılacak su 48 − 34 = 14 litredir.'
+      },
+      {
+        id: 'q3', group: 'TYT', exam: 'TYT · Fizik', topic: 'Elektrik Devreleri & Ohm Yasası',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><polyline points="68,218 68,125 96,125" fill="none" stroke="#0F0B2B" stroke-width="2.4"/><rect x="96" y="111" width="58" height="28" rx="6" fill="#F7F5FF" stroke="#5B2EFF" stroke-width="2.4"/><text x="125" y="130" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#5B2EFF">2 Ω</text><line x1="154" y1="125" x2="195" y2="125" stroke="#0F0B2B" stroke-width="2.4"/><circle cx="195" cy="125" r="4" fill="#0F0B2B"/><polyline points="195,125 195,70 250,70" fill="none" stroke="#0F0B2B" stroke-width="2.4"/><rect x="250" y="56" width="66" height="28" rx="6" fill="#F7F5FF" stroke="#0F0B2B" stroke-width="2.2"/><text x="283" y="75" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">6 Ω</text><polyline points="316,70 375,70 375,125" fill="none" stroke="#0F0B2B" stroke-width="2.4"/><polyline points="195,125 195,172 250,172" fill="none" stroke="#0F0B2B" stroke-width="2.4"/><rect x="250" y="158" width="66" height="28" rx="6" fill="#F7F5FF" stroke="#0F0B2B" stroke-width="2.2"/><text x="283" y="177" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">3 Ω</text><polyline points="316,172 375,172 375,125" fill="none" stroke="#0F0B2B" stroke-width="2.4"/><circle cx="375" cy="125" r="4" fill="#0F0B2B"/><polyline points="375,125 418,125 418,218 270,218" fill="none" stroke="#0F0B2B" stroke-width="2.4"/><line x1="68" y1="218" x2="215" y2="218" stroke="#0F0B2B" stroke-width="2.4"/><circle cx="135" cy="218" r="17" fill="#FFF7ED" stroke="#FF8A00" stroke-width="2.4"/><text x="135" y="223" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" font-weight="800" fill="#B45309">A</text><line x1="234" y1="202" x2="234" y2="234" stroke="#0F0B2B" stroke-width="4"/><line x1="250" y1="194" x2="250" y2="242" stroke="#5B2EFF" stroke-width="2.6"/><line x1="215" y1="218" x2="234" y2="218" stroke="#0F0B2B" stroke-width="2.4"/><line x1="250" y1="218" x2="270" y2="218" stroke="#0F0B2B" stroke-width="2.4"/><text x="242" y="260" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">V = 24 V (r = 0)</text></svg>`,
+        prompt: 'İç direnci önemsiz 24 V\'luk üreteç ile kurulan şekildeki devrede 6 Ω ve 3 Ω\'luk dirençler birbirine paralel, 2 Ω\'luk direnç ise bunlara seri bağlıdır. Buna göre ideal ampermetrenin (A) gösterdiği değer kaç amperdir?',
+        options: ['3', '4', '5', '6', '8'], correctIndex: 3,
+        solution: 'Paralel bağlı 6 Ω ve 3 Ω dirençlerin eşdeğeri (6 × 3) / (6 + 3) = 2 Ω olur. Seri bağlı 2 Ω ile toplam eşdeğer direnç R_eş = 2 + 2 = 4 Ω bulunur. Ohm yasasından I = V / R_eş = 24 / 4 = 6 A elde edilir.'
+      },
+      {
+        id: 'q4', group: 'TYT', exam: 'TYT · Kimya', topic: 'Maddenin Halleri & Hal Değişimi',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><line x1="72" y1="222" x2="435" y2="222" stroke="#0F0B2B" stroke-width="2.2"/><line x1="72" y1="28" x2="72" y2="236" stroke="#0F0B2B" stroke-width="2.2"/><line x1="72" y1="168" x2="195" y2="168" stroke="#E2DDFF" stroke-width="1.4" stroke-dasharray="5,4"/><line x1="72" y1="76" x2="388" y2="76" stroke="#E2DDFF" stroke-width="1.4" stroke-dasharray="5,4"/><polyline points="72,208 118,168 195,168 278,76 388,76 420,46" fill="none" stroke="#5B2EFF" stroke-width="3.2" stroke-linejoin="round"/><circle cx="118" cy="168" r="4" fill="#FF8A00"/><circle cx="195" cy="168" r="4" fill="#FF8A00"/><circle cx="278" cy="76" r="4" fill="#FF8A00"/><circle cx="388" cy="76" r="4" fill="#FF8A00"/><text x="64" y="172" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">20</text><text x="64" y="80" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">80</text><text x="64" y="212" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#433E63">-10</text><text x="118" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0F0B2B">2</text><text x="195" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0F0B2B">6</text><text x="278" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0F0B2B">10</text><text x="388" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0F0B2B">15</text><text x="80" y="40" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">Sıcaklık (°C)</text><text x="415" y="242" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">t (dk)</text></svg>`,
+        prompt: 'Saf bir X katısının düzenli ısı kaynağıyla ısıtılmasına ait sıcaklık–zaman grafiği verilmiştir. Buna göre X maddesi 45 °C sıcaklıkta ve 12. dakikada sırasıyla hangi fiziksel hallerde bulunur?',
+        options: ['Katı — Sıvı', 'Katı + Sıvı — Gaz', 'Sıvı — Sıvı + Gaz', 'Sıvı — Gaz', 'Katı + Sıvı — Sıvı + Gaz'], correctIndex: 2,
+        solution: 'Saf X katısı 20 °C\'de eriyip 80 °C\'de kaynamaktadır. 45 °C, erime ve kaynama noktaları arasında olduğu için madde sıvı haldedir. 10–15. dakikalar kaynama aralığı olduğundan 12. dakikada sıvı + gaz halindedir.'
+      },
+      {
+        id: 'q5', group: 'AYT', exam: 'AYT · Matematik', topic: 'Parabol & İkinci Dereceden Fonksiyonlar',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><line x1="50" y1="220" x2="435" y2="220" stroke="#0F0B2B" stroke-width="2"/><line x1="125" y1="28" x2="125" y2="245" stroke="#0F0B2B" stroke-width="2"/><path d="M 125 220 Q 245 -30 365 220" fill="none" stroke="#5B2EFF" stroke-width="3.2"/><line x1="245" y1="95" x2="245" y2="220" stroke="#FF8A00" stroke-width="2" stroke-dasharray="6,5"/><circle cx="245" cy="95" r="5.5" fill="#FF8A00"/><circle cx="125" cy="220" r="4.5" fill="#0F0B2B"/><circle cx="365" cy="220" r="4.5" fill="#0F0B2B"/><text x="424" y="212" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">x (sn)</text><text x="134" y="40" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">h(x) (m)</text><text x="112" y="238" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">0</text><text x="240" y="238" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">3</text><text x="360" y="238" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">6</text><text x="256" y="92" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#B45309">T(3, 18)</text></svg>`,
+        prompt: 'Yer seviyesinden fırlatılan bir deney roketinin yüksekliği h(x) parabolüyle modellenmiştir. Grafikte roket 3. saniyede maksimum 18 m yüksekliğe ulaşıp 6. saniyede yere düşmektedir. Buna göre roket 1. saniyede yerden kaç metre yüksektedir?',
+        options: ['8', '10', '12', '14', '16'], correctIndex: 1,
+        solution: 'Kökler 0 ve 6 olduğundan h(x) = a·x·(x − 6) yazılır. T(3, 18) noktası denklemi sağlar: 18 = a·3·(−3) ⇒ a = −2. Böylece h(x) = −2x(x − 6) olur ve h(1) = −2·1·(−5) = 10 metre bulunur.'
+      },
+      {
+        id: 'q6', group: 'AYT', exam: 'AYT · Matematik', topic: 'Türev Grafiği & Ekstremum',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><line x1="42" y1="150" x2="442" y2="150" stroke="#0F0B2B" stroke-width="2"/><line x1="205" y1="24" x2="205" y2="246" stroke="#0F0B2B" stroke-width="2"/><path d="M 80 232 C 110 175, 130 90, 175 90 C 215 90, 232 150, 255 150 C 280 150, 300 84, 338 84 C 375 84, 392 155, 412 222" fill="none" stroke="#5B2EFF" stroke-width="3.2"/><circle cx="118" cy="150" r="5" fill="#FF8A00"/><circle cx="255" cy="150" r="5" fill="#5B2EFF"/><circle cx="386" cy="150" r="5" fill="#FF8A00"/><text x="108" y="172" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">-2</text><text x="251" y="172" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#5B2EFF">1</text><text x="382" y="172" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">4</text><text x="215" y="38" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#5B2EFF">y = f'(x)</text><text x="434" y="142" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0F0B2B">x</text></svg>`,
+        prompt: 'Gerçel sayılarda türevlenebilir bir f(x) fonksiyonunun birinci türevi y = f\'(x)\'in grafiği verilmiştir. Grafik x-eksenini −2 ve 4\'te kesmekte, 1\'de x-eksenine teğet olmaktadır. Buna göre f(x)\'in yerel ekstremum noktalarının apsisleri toplamı kaçtır?',
+        options: ['−1', '1', '2', '3', '5'], correctIndex: 2,
+        solution: 'f\'(x), x = −2\'de (−)\'den (+)\'ya geçtiği için yerel minimum, x = 4\'te (+)\'dan (−)\'ye geçtiği için yerel maksimum vardır. x = 1 çift katlı teğet köktür ve işaret değişmediği için ekstremum değildir. Toplam: −2 + 4 = 2 olur.'
+      },
+      {
+        id: 'q7', group: 'AYT', exam: 'AYT · Fizik', topic: 'Bir Boyutta Hareket (v-t Grafiği)',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><line x1="76" y1="168" x2="436" y2="168" stroke="#0F0B2B" stroke-width="2.2"/><line x1="76" y1="28" x2="76" y2="246" stroke="#0F0B2B" stroke-width="2.2"/><polygon points="76,168 76,84 206,84 336,168" fill="#5B2EFF" fill-opacity="0.16"/><polygon points="336,168 401,168 401,232" fill="#FF8A00" fill-opacity="0.24"/><polyline points="76,84 206,84 401,232" fill="none" stroke="#5B2EFF" stroke-width="3.2"/><line x1="206" y1="84" x2="206" y2="168" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="401" y1="168" x2="401" y2="232" stroke="#FF8A00" stroke-width="1.5" stroke-dasharray="5,4"/><text x="66" y="89" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">10</text><text x="66" y="236" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">-10</text><text x="206" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">4</text><text x="336" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">8</text><text x="401" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#B45309">10</text><text x="86" y="42" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">v (m/s)</text><text x="424" y="186" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">t (s)</text></svg>`,
+        prompt: 'Doğrusal bir yolda hareket eden aracın hız–zaman (v–t) grafiği şekilde verilmiştir. Buna göre aracın 0–10 saniye aralığındaki toplam yer değiştirmesi kaç metredir?',
+        options: ['30', '40', '45', '50', '60'], correctIndex: 3,
+        solution: 'v–t grafiğinin altında kalan alan yer değiştirmeyi verir: 0–4 s dikdörtgeni 4 × 10 = +40 m, 4–8 s üçgeni (4 × 10)/2 = +20 m, 8–10 s negatif üçgeni (2 × −10)/2 = −10 m. Toplam Δx = 40 + 20 − 10 = 50 metredir.'
+      },
+      {
+        id: 'q8', group: 'KPSS', exam: 'KPSS · Matematik (GY)', topic: 'Sütun Grafiği & Ortalama',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><line x1="65" y1="220" x2="435" y2="220" stroke="#0F0B2B" stroke-width="2"/><line x1="65" y1="35" x2="65" y2="220" stroke="#0F0B2B" stroke-width="2"/><line x1="65" y1="175" x2="430" y2="175" stroke="#E2DDFF" stroke-width="1"/><line x1="65" y1="130" x2="430" y2="130" stroke="#E2DDFF" stroke-width="1"/><line x1="65" y1="85" x2="430" y2="85" stroke="#E2DDFF" stroke-width="1"/><rect x="98" y="130" width="52" height="90" rx="6" fill="#5B2EFF"/><rect x="188" y="85" width="52" height="135" rx="6" fill="#8B5CF6"/><rect x="278" y="152" width="52" height="68" rx="6" fill="#5B2EFF"/><rect x="368" y="62" width="52" height="158" rx="6" fill="#FF8A00"/><text x="124" y="122" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">40</text><text x="214" y="77" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">60</text><text x="304" y="144" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#0F0B2B">30</text><text x="394" y="54" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#B45309">70</text><text x="124" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Pzt</text><text x="214" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Sal</text><text x="304" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Çar</text><text x="394" y="242" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#433E63">Per</text><text x="24" y="45" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#0F0B2B">Soru</text></svg>`,
+        prompt: 'Grafikte bir KPSS adayının dört günde çözdüğü soru sayıları verilmiştir. Bu aday cuma günü kaç soru çözerse beş günlük ortalama soru sayısı 54 olur?',
+        options: ['55', '60', '65', '70', '75'], correctIndex: 3,
+        solution: 'Beş günlük ortalamanın 54 olması için toplam 5 × 54 = 270 soru gerekir. İlk dört günün toplamı 40 + 60 + 30 + 70 = 200 olduğundan cuma günü 270 − 200 = 70 soru çözmelidir.'
+      },
+      {
+        id: 'q9', group: 'KPSS', exam: 'KPSS · Matematik (GY)', topic: 'Daire Grafiği & Sayısal Mantık',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFFFF"/><g transform="translate(155,135)"><path d="M 0 0 L 0 -92 A 92 92 0 0 1 92 0 Z" fill="#5B2EFF"/><path d="M 0 0 L 92 0 A 92 92 0 0 1 -79.7 46 Z" fill="#8B5CF6"/><path d="M 0 0 L -79.7 46 A 92 92 0 0 1 -88.9 -23.8 Z" fill="#FF8A00"/><path d="M 0 0 L -88.9 -23.8 A 92 92 0 0 1 0 -92 Z" fill="#0F766E"/><circle cx="0" cy="0" r="92" fill="none" stroke="#FFFFFF" stroke-width="2"/><text x="34" y="-32" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">90°</text><text x="16" y="54" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">150°</text><text x="-58" y="10" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">45°</text><text x="-38" y="-44" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">75°</text></g><rect x="288" y="58" width="16" height="16" rx="4" fill="#5B2EFF"/><text x="314" y="71" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0F0B2B">Kira (90°)</text><rect x="288" y="96" width="16" height="16" rx="4" fill="#8B5CF6"/><text x="314" y="109" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0F0B2B">Personel (150°)</text><rect x="288" y="134" width="16" height="16" rx="4" fill="#FF8A00"/><text x="314" y="147" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0F0B2B">Enerji (45°)</text><rect x="288" y="172" width="16" height="16" rx="4" fill="#0F766E"/><text x="314" y="185" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0F0B2B">Ar-Ge (75°)</text><text x="288" y="218" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#433E63">Toplam: 360.000 TL</text></svg>`,
+        prompt: 'Daire grafiğinde bir işletmenin aylık 360.000 TL\'lik gider dağılımı merkez açılarıyla gösterilmiştir. Buna göre Ar-Ge harcaması, Enerji harcamasından kaç bin TL fazladır?',
+        options: ['20', '30', '35', '45', '60'], correctIndex: 1,
+        solution: '360° tam daire 360.000 TL\'ye karşılık geldiğinden her 1° = 1.000 TL olur. Ar-Ge (75°) ile Enerji (45°) arasındaki açı farkı 75° − 45° = 30° olduğundan fark 30 bin TL\'dir.'
+      },
+      {
+        id: 'q10', group: 'KPSS', exam: 'KPSS · Coğrafya (GK)', topic: 'Harita Bilgisi & İzohips',
+        svg: `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="270" rx="12" fill="#FFFDF7"/><path d="M 270 270 Q 345 190 480 148 L 480 270 Z" fill="#DBEAFE" stroke="#0284C7" stroke-width="2.4"/><text x="405" y="238" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" font-weight="700" fill="#0369A1">Deniz (0 m)</text><ellipse cx="195" cy="126" rx="145" ry="92" fill="none" stroke="#92400E" stroke-width="2.2"/><ellipse cx="185" cy="122" rx="102" ry="64" fill="none" stroke="#92400E" stroke-width="2.2"/><ellipse cx="176" cy="118" rx="58" ry="36" fill="none" stroke="#92400E" stroke-width="2.2"/><rect x="166" y="204" width="60" height="24" rx="6" fill="#FFFFFF" stroke="#92400E" stroke-width="1.6"/><text x="196" y="220" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#92400E">200 m</text><circle cx="287" cy="122" r="5.5" fill="#FF8A00" stroke="#0F0B2B" stroke-width="1.6"/><text x="300" y="127" font-family="Poppins,sans-serif" font-size="14" font-weight="800" fill="#B45309">K</text><circle cx="176" cy="82" r="5.5" fill="#5B2EFF" stroke="#0F0B2B" stroke-width="1.6"/><text x="176" y="70" text-anchor="middle" font-family="Poppins,sans-serif" font-size="14" font-weight="800" fill="#5B2EFF">L</text></svg>`,
+        prompt: 'Deniz kıyı çizgisinin 0 m olduğu yukarıdaki eş yükselti (izohips) haritasında ilk eğri 200 m yükseltiyi göstermektedir. Buna göre haritada işaretli K ve L noktalarının yükseltileri toplamı kaç metredir?',
+        options: ['600', '700', '800', '900', '1000'], correctIndex: 4,
+        solution: 'Kıyı çizgisi 0 m ve ilk izohips 200 m olduğundan yükselti aralığı (eküidistans) 200 m\'dir. İkinci eğrideki K noktası 400 m, üçüncü eğrideki L noktası 600 m yüksekliğindedir. Toplam: 400 + 600 = 1000 metredir.'
+      }
+    ];
+
+    const demoExamBadge = document.getElementById('demo-exam-badge');
+    const demoTopicBadge = document.getElementById('demo-topic-badge');
+    const demoSvgStage = document.getElementById('demo-svg-stage');
+    const demoPrompt = document.getElementById('demo-prompt');
+    const demoOptions = document.getElementById('demo-options');
+    const demoSolution = document.getElementById('demo-solution');
+    const demoDots = document.getElementById('demo-dots');
+    const demoCounter = document.getElementById('demo-counter');
+    const demoCorrectPill = document.getElementById('demo-correct-pill');
+    const demoWrongPill = document.getElementById('demo-wrong-pill');
+    const demoNetPill = document.getElementById('demo-net-pill');
+    const demoProgressFill = document.getElementById('demo-progress-fill');
+    const demoFinishCard = document.getElementById('demo-finish-card');
+    const demoFinishTitle = document.getElementById('demo-finish-title');
+    const demoFinishSub = document.getElementById('demo-finish-sub');
+
+    const demoTabs = document.querySelectorAll('.demo-tab');
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    let activeFilter = 'ALL';
+    let filteredQuestions = demoQuestions.slice();
+    let currentQIdx = 0;
+    const userAnswers = {};
+
+    function getStats() {
+      let correct = 0, wrong = 0;
+      filteredQuestions.forEach((q) => {
+        if (userAnswers[q.id] !== undefined) {
+          if (userAnswers[q.id] === q.correctIndex) correct += 1;
+          else wrong += 1;
+        }
+      });
+      const answered = correct + wrong;
+      return { correct, wrong, answered, total: filteredQuestions.length, net: correct - wrong * 0.25 };
+    }
+
+    function updateDemoScoreboard() {
+      const st = getStats();
+      demoCounter.textContent = `Soru ${currentQIdx + 1} / ${st.total}`;
+      demoCorrectPill.textContent = `Doğru: ${st.correct}`;
+      demoWrongPill.textContent = `Yanlış: ${st.wrong}`;
+      demoNetPill.textContent = `Net: ${fmtTr(st.net, 2)}`;
+      demoProgressFill.style.width = `${Math.max(10, Math.round(((currentQIdx + 1) / st.total) * 100))}%`;
+      if (st.answered === st.total) {
+        demoFinishCard.hidden = false;
+        demoFinishTitle.textContent = `Mini Rövanş Bitti: ${st.correct} Doğru, ${st.wrong} Yanlış (${fmtTr(st.net, 2)} Net)`;
+        demoFinishSub.textContent = st.wrong > 0
+          ? `Yanlış yaptığın ${st.wrong} soru tipini Rövanş uygulamasına ekle; 1-3-7-21 gün döngüsüyle kalıcı nete çevir.`
+          : 'Mükemmel seri! Skor kartını indirip arkadaşlarına meydan okuyabilirsin.';
+      } else {
+        demoFinishCard.hidden = true;
+      }
+    }
+
+    function renderDemoDots() {
+      demoDots.innerHTML = '';
+      filteredQuestions.forEach((q, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'demo-dot';
+        dot.textContent = String(idx + 1);
+        if (idx === currentQIdx) dot.classList.add('is-current');
+        else if (userAnswers[q.id] !== undefined) dot.classList.add(userAnswers[q.id] === q.correctIndex ? 'is-correct' : 'is-wrong');
+        dot.addEventListener('click', () => { currentQIdx = idx; renderCurrentQuestion(); });
+        demoDots.appendChild(dot);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const q = filteredQuestions[currentQIdx];
+      demoExamBadge.textContent = q.exam;
+      demoTopicBadge.textContent = q.topic;
+      demoSvgStage.innerHTML = q.svg;
+      demoPrompt.textContent = q.prompt;
+      demoOptions.innerHTML = '';
+      const chosen = userAnswers[q.id];
+      const isAnswered = chosen !== undefined;
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'demo-option';
+        btn.innerHTML = `<span class="demo-option-letter">${letters[i]}</span><span>${opt}</span>`;
+        if (isAnswered) {
+          btn.disabled = true;
+          if (i === q.correctIndex) btn.classList.add('is-correct');
+          else if (i === chosen) btn.classList.add('is-wrong');
+        } else {
+          btn.addEventListener('click', () => { userAnswers[q.id] = i; renderCurrentQuestion(); });
+        }
+        demoOptions.appendChild(btn);
+      });
+      if (isAnswered) {
+        demoSolution.innerHTML = `<strong>Doğru şık: ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}</strong>${q.solution}`;
+        demoSolution.classList.add('visible');
+      } else {
+        demoSolution.classList.remove('visible');
+        demoSolution.innerHTML = '';
+      }
+      document.getElementById('demo-prev-btn').disabled = currentQIdx === 0;
+      document.getElementById('demo-next-btn').disabled = currentQIdx === filteredQuestions.length - 1;
+      renderDemoDots();
+      updateDemoScoreboard();
+    }
+
+    demoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        demoTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        activeFilter = tab.dataset.filter;
+        filteredQuestions = activeFilter === 'ALL' ? demoQuestions.slice() : demoQuestions.filter((q) => q.group === activeFilter);
+        currentQIdx = 0;
+        renderCurrentQuestion();
+      });
+    });
+
+    document.getElementById('demo-prev-btn').addEventListener('click', () => { if (currentQIdx > 0) { currentQIdx -= 1; renderCurrentQuestion(); } });
+    document.getElementById('demo-next-btn').addEventListener('click', () => { if (currentQIdx < filteredQuestions.length - 1) { currentQIdx += 1; renderCurrentQuestion(); } });
+    document.getElementById('demo-reset-btn').addEventListener('click', () => { filteredQuestions.forEach((q) => delete userAnswers[q.id]); currentQIdx = 0; renderCurrentQuestion(); });
+
+    function downloadScoreCard() {
+      const st = getStats();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080; canvas.height = 1080;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, '#0F0B2B'); grad.addColorStop(0.6, '#23136B'); grad.addColorStop(1, '#5B2EFF');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+      ctx.fillStyle = 'rgba(255,138,0,0.2)'; ctx.strokeStyle = '#FF8A00'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(96, 92, 410, 58, 29); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFB547'; ctx.font = '700 24px Poppins, sans-serif'; ctx.fillText('RÖVANŞ MİNİ TEST SKORU', 132, 130);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 66px Poppins, sans-serif'; ctx.fillText('Kendini geç.', 96, 250);
+      ctx.fillStyle = '#D4CEFF'; ctx.font = '500 32px Inter, sans-serif';
+      ctx.fillText(activeFilter === 'ALL' ? '10 Şekilli Yeni Nesil Soru (TYT · AYT · KPSS)' : `${activeFilter} Şekilli Yeni Nesil Mini Test`, 96, 306);
+      ctx.fillStyle = 'rgba(255,255,255,0.09)'; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(96, 376, 888, 340, 36); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFB547'; ctx.font = '800 132px Poppins, sans-serif'; ctx.fillText(`${fmtTr(st.net, 2)} Net`, 148, 535);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 34px Poppins, sans-serif';
+      ctx.fillText(`Doğru: ${st.correct}   ·   Yanlış: ${st.wrong}   ·   Çözülen: ${st.answered}/${st.total}`, 148, 635);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 36px Poppins, sans-serif'; ctx.fillText('rövanş · @rovansapp.tr', 96, 860);
+      ctx.fillStyle = '#CFC9F2'; ctx.font = '500 26px Inter, sans-serif'; ctx.fillText('YKS & KPSS Akıllı Fotoğraflı Hata Defteri · Leitner 1-3-7-21 Gün', 96, 912);
+      ctx.fillStyle = '#FF8A00'; ctx.font = '700 26px Poppins, sans-serif'; ctx.fillText('Sen kaç net çıkarıyorsun? Testi çöz → rovansapp.tr/mini-test', 96, 976);
+      const link = document.createElement('a');
+      link.download = `rovans-mini-test-${st.correct}-dogru.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    document.getElementById('demo-card-btn').addEventListener('click', downloadScoreCard);
+    document.getElementById('demo-finish-download').addEventListener('click', downloadScoreCard);
+    renderCurrentQuestion();
+
+    // Scratchpad
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false, penColor = '#5B2EFF', eraserMode = false;
+    function drawGuideTriangle() {
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(91, 46, 255, 0.12)';
+      for (let x = 24; x < canvas.width; x += 24) for (let y = 24; y < canvas.height; y += 24) ctx.fillRect(x, y, 1.5, 1.5);
+      ctx.strokeStyle = '#0F0B2B'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(56, 48); ctx.lineTo(56, 196); ctx.lineTo(246, 196); ctx.closePath(); ctx.stroke();
+      ctx.strokeRect(56, 180, 16, 16);
+      ctx.fillStyle = '#0F0B2B'; ctx.font = '700 14px Poppins, sans-serif';
+      ctx.fillText('A', 42, 46); ctx.fillText('B', 40, 206); ctx.fillText('C', 252, 206);
+      ctx.fillStyle = '#5B2EFF'; ctx.fillText('6 cm', 14, 126); ctx.fillText('8 cm', 132, 218);
+      ctx.fillStyle = '#B45309'; ctx.fillText('x = ?', 162, 108);
+      ctx.fillStyle = '#9D95CE'; ctx.font = '500 13px Inter, sans-serif'; ctx.fillText('Sağ boşluğa işlemini çiz →', 310, 42);
+      ctx.restore();
+    }
+    drawGuideTriangle();
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - rect.left) / rect.width) * canvas.width, y: ((e.clientY - rect.top) / rect.height) * canvas.height };
+    }
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; canvas.setPointerCapture(e.pointerId); const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getCanvasPos(e); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = eraserMode ? '#FFFFFF' : penColor; ctx.lineWidth = eraserMode ? 18 : 3.2; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    const stopDraw = () => { drawing = false; };
+    canvas.addEventListener('pointerup', stopDraw);
+    canvas.addEventListener('pointercancel', stopDraw);
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+    const eraserBtn = document.getElementById('scratch-eraser');
+    swatchBtns.forEach((btn) => { btn.addEventListener('click', () => { eraserMode = false; eraserBtn.setAttribute('aria-pressed', 'false'); penColor = btn.dataset.color; swatchBtns.forEach((b) => b.setAttribute('aria-pressed', 'false')); btn.setAttribute('aria-pressed', 'true'); }); });
+    eraserBtn.addEventListener('click', () => { eraserMode = !eraserMode; eraserBtn.setAttribute('aria-pressed', String(eraserMode)); });
+    document.getElementById('scratch-clear').addEventListener('click', drawGuideTriangle);
+    const scratchSol = document.getElementById('scratch-sol');
+    const scratchSolBtn = document.getElementById('scratch-sol-btn');
+    scratchSolBtn.addEventListener('click', () => { const open = scratchSol.classList.toggle('open'); scratchSolBtn.textContent = open ? 'Çözümü Gizle' : 'Çözümü Göster'; });
+
+    // Card Simulator
+    const simCards = [
+      { subj: 'TYT Matematik · Problemler', reason: 'Dikkat Hatası', text: 'Bir araç A\'dan B\'ye 60 km/sa hızla gidip 90 km/sa hızla dönüyor. Bu aracın gidiş-dönüş ortalama hızı kaç km/sa\'tir?', note: 'V_ort = 2·60·90 / (60 + 90) = 72 km/sa. Asla aritmetik ortalama (75) alma!' },
+      { subj: 'AYT Matematik · Türev', reason: 'Bilgi Eksikliği', text: 'f\'(x) grafiği x = 1 noktasında x-eksenine teğet ise x = 1 noktasında yerel ekstremum var mıdır?', note: 'Hayır! Teğet noktada f\'(x) işaret değiştirmediği için x = 1 yerel ekstremum değildir.' },
+      { subj: 'KPSS Tarih · İnkılap', reason: 'Unutma', text: 'TBMM\'nin uluslararası alanda ilk siyasi başarısı olarak kabul edilen antlaşma hangisidir?', note: 'Gümrü Antlaşması (3 Aralık 1920) — TBMM\'yi tanıyan ilk devlet Ermenistan olmuştur.' },
+      { subj: 'TYT Türkçe · Dil Bilgisi', reason: 'Yorum / Okuma', text: '"Şey" sözcüğü her zaman ayrı mı yazılır? "Her şey", "bir şey", "hiçbir şey" örneklerini hatırla.', note: 'Evet! Türkçede "şey" sözcüğü daima ayrı yazılır; "hiçbir" bitişik, "şey" ayrıdır.' }
+    ];
+    let simIdx = 0;
+    const simCounts = [4, 6, 9, 18];
+    const simSubjEl = document.getElementById('sim-subj');
+    const simReasonEl = document.getElementById('sim-reason');
+    const simTextEl = document.getElementById('sim-q-text');
+    const simNoteBox = document.getElementById('sim-note-box');
+    const simNoteText = document.getElementById('sim-note-text');
+    const simToggleNote = document.getElementById('sim-toggle-note');
+    const simToast = document.getElementById('sim-toast');
+
+    function renderSimCard() {
+      const card = simCards[simIdx % simCards.length];
+      simSubjEl.textContent = card.subj; simReasonEl.textContent = card.reason; simTextEl.textContent = card.text; simNoteText.textContent = card.note;
+      simNoteBox.hidden = true; simToggleNote.textContent = 'Çözüm notunu göster';
+      simCounts.forEach((v, idx) => { document.getElementById(`sim-v${idx + 1}`).textContent = String(v); });
+    }
+    function pulseSimBox(boxIndex) {
+      for (let i = 1; i <= 4; i++) document.getElementById(`sim-b${i}`).classList.remove('is-pulse');
+      document.getElementById(`sim-b${boxIndex}`).classList.add('is-pulse');
+    }
+    simToggleNote.addEventListener('click', () => { simNoteBox.hidden = !simNoteBox.hidden; simToggleNote.textContent = simNoteBox.hidden ? 'Çözüm notunu göster' : 'Çözüm notunu gizle'; });
+    document.getElementById('sim-pass-btn').addEventListener('click', () => { if (simCounts[0] > 0) simCounts[0] -= 1; simCounts[1] += 1; simIdx += 1; renderSimCard(); pulseSimBox(2); simToast.textContent = '✓ Harika! Soru 2. Kutuya (3 Gün) yükseldi.'; });
+    document.getElementById('sim-fail-btn').addEventListener('click', () => { simCounts[0] += 1; simIdx += 1; renderSimCard(); pulseSimBox(1); simToast.textContent = '↺ Soru 1. Kutuda (yarın tekrar) olarak işaretlendi.'; });
+    renderSimCard();
+  </script>
+</body>
+</html>
