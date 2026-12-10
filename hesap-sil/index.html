@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="../" aria-label="Rövanş Ana Sayfa">
-        <img class="brand-wordmark" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
         <span class="brand-tag">Kendini geç.</span>
       </a>
       <nav class="main-nav" aria-label="Yasal menü">
@@ -24,6 +26,7 @@
         <a href="../kosullar/">Kullanım koşulları</a>
         <a href="./">Hesap silme</a>
       </nav>
+      <div class="header-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button></div>
     </div>
   </header>
 
@@ -68,7 +71,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
         <span class="footer-meta">© 2026 ASGEG Group</span>
       </div>
       <div class="footer-links">

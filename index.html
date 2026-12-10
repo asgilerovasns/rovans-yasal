@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./theme.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -96,18 +97,20 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="./" aria-label="Rövanş Ana Sayfa">
-        <img class="brand-wordmark" src="./assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-light" src="./assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="./assets/logo_beyaz.png" alt="Rövanş" />
         <span class="brand-tag">Kendini geç.</span>
       </a>
       <nav class="main-nav" aria-label="Ana menü">
         <a href="#net-hesapla">Net Hesapla</a>
         <a href="#ornek-soru">10'lu Test</a>
+        <a href="#canli-dene">Canlı Dene</a>
         <a href="#leitner">Leitner</a>
-        <a href="./blog/">Blog &amp; Rehberler</a>
-        <a href="#ozellikler">Özellikler</a>
+        <a href="./blog/">Blog</a>
         <a href="#sss">SSS</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
         <a class="btn btn-primary btn-compact" href="#indir">Android'de dene</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -119,9 +122,10 @@
         <a href="#geri-sayim">YKS &amp; KPSS Geri Sayım</a>
         <a href="#net-hesapla">TYT / AYT / KPSS Net Hesaplayıcı</a>
         <a href="#ornek-soru">10 Şekilli Yeni Nesil Mini Test</a>
+        <a href="#canli-dene">Canlı Karalama Tahtası &amp; Kart Simülatörü</a>
+        <a href="#unutma-egrisi">Ebbinghaus Unutma Eğrisi</a>
         <a href="#leitner">Leitner 5 Kutu sistemi</a>
         <a href="./blog/">SEO Blog &amp; Çalışma Rehberleri</a>
-        <a href="#ozellikler">Uygulama özellikleri</a>
         <a href="#sss">Sıkça sorulan sorular</a>
         <a href="./gizlilik/">KVKK ve Gizlilik Politikası</a>
       </nav>
@@ -343,6 +347,88 @@
       </div>
     </section>
 
+    <section class="curve-section" id="unutma-egrisi">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Çözümü okuyup geçmek neden işe yaramaz?</h2>
+          <p>
+            Ebbinghaus Unutma Eğrisi'ne göre tekrar edilmeyen bir soru 21 günde <strong>%85 oranında</strong> silinir.
+            Rövanş'ın 1–3–7–21 gün tekrar motoru soruyu tam unutma anında önüne getirerek akılda kalıcılığı <strong>%94</strong> seviyesine taşır.
+          </p>
+        </div>
+
+        <div class="curve-card">
+          <div class="curve-top">
+            <div class="curve-tabs" role="tablist" aria-label="Unutma eğrisi karşılaştırması">
+              <button type="button" class="curve-tab" role="tab" aria-selected="true" data-curve="both">İkisini Karşılaştır</button>
+              <button type="button" class="curve-tab" role="tab" aria-selected="false" data-curve="rovans">Rövanş 1-3-7-21 (%94)</button>
+              <button type="button" class="curve-tab" role="tab" aria-selected="false" data-curve="normal">Tekrarsız Çalışma (%15)</button>
+            </div>
+            <div class="curve-stats" aria-live="polite">
+              <span class="curve-stat-pill" id="curve-stat-1">21. Gün Akılda Kalma: <strong>%94 vs %15</strong></span>
+              <span class="curve-stat-pill" id="curve-stat-2">Net Farkı: <strong>+79 Puan Kalıcılık</strong></span>
+            </div>
+          </div>
+
+          <div class="curve-svg-wrap">
+            <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ebbinghaus unutma eğrisi ve Rövanş 1-3-7-21 gün tekrar grafiği">
+              <defs>
+                <linearGradient id="rovansFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#744BFF" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#744BFF" stop-opacity="0.02"/>
+                </linearGradient>
+                <linearGradient id="normalFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F87171" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#F87171" stop-opacity="0.01"/>
+                </linearGradient>
+              </defs>
+              <!-- Grid -->
+              <line x1="68" y1="36" x2="824" y2="36" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4,4"/>
+              <line x1="68" y1="92" x2="824" y2="92" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4,4"/>
+              <line x1="68" y1="148" x2="824" y2="148" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4,4"/>
+              <line x1="68" y1="204" x2="824" y2="204" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4,4"/>
+              <line x1="68" y1="256" x2="824" y2="256" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.6"/>
+              <line x1="68" y1="26" x2="68" y2="256" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.6"/>
+              <!-- Y Labels -->
+              <text x="56" y="41" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity="0.7">%100</text>
+              <text x="56" y="97" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity="0.7">%75</text>
+              <text x="56" y="153" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity="0.7">%50</text>
+              <text x="56" y="209" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity="0.7">%25</text>
+              <text x="56" y="260" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="currentColor" opacity="0.7">%0</text>
+              <!-- X Labels -->
+              <text x="68" y="280" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="600" fill="currentColor" opacity="0.8">0. Gün</text>
+              <text x="150" y="280" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#FF8A00">1. Gün</text>
+              <text x="275" y="280" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#FF8A00">3. Gün</text>
+              <text x="460" y="280" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#FF8A00">7. Gün</text>
+              <text x="800" y="280" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#FF8A00">21. Gün</text>
+
+              <!-- Normal Decay Curve -->
+              <g id="curve-normal-group">
+                <path d="M 68 36 C 110 158, 170 198, 275 212 C 420 226, 620 226, 800 224 L 800 256 L 68 256 Z" fill="url(#normalFill)"/>
+                <path d="M 68 36 C 110 158, 170 198, 275 212 C 420 226, 620 226, 800 224" fill="none" stroke="#F87171" stroke-width="3.2" stroke-dasharray="8,5"/>
+                <circle cx="800" cy="224" r="6" fill="#F87171"/>
+                <text x="786" y="213" text-anchor="end" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#F87171">Normal: %15</text>
+              </g>
+
+              <!-- Rovans 1-3-7-21 Curve -->
+              <g id="curve-rovans-group">
+                <path d="M 68 36 Q 108 112 150 118 L 150 42 Q 210 88 275 92 L 275 40 Q 365 72 460 76 L 460 39 Q 630 56 800 50 L 800 256 L 68 256 Z" fill="url(#rovansFill)"/>
+                <path d="M 68 36 Q 108 112 150 118 L 150 42 Q 210 88 275 92 L 275 40 Q 365 72 460 76 L 460 39 Q 630 56 800 50" fill="none" stroke="#744BFF" stroke-width="3.8" stroke-linejoin="round"/>
+                <circle cx="150" cy="42" r="5.5" fill="#FF8A00"/>
+                <circle cx="275" cy="40" r="5.5" fill="#FF8A00"/>
+                <circle cx="460" cy="39" r="5.5" fill="#FF8A00"/>
+                <circle cx="800" cy="50" r="6.5" fill="#34D399"/>
+                <text x="794" y="34" text-anchor="end" font-family="Poppins,sans-serif" font-size="13.5" font-weight="800" fill="#34D399">Rövanş 1-3-7-21: %94</text>
+              </g>
+            </svg>
+          </div>
+          <p class="curve-caption" id="curve-caption">
+            Her turuncu sıçrama noktası, Rövanş'ın soruyu tam unutulmak üzereyken (1., 3., 7. ve 21. günlerde) otomatik önüne getirdiği rövanş anıdır.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="leitner-section" id="leitner">
       <div class="container">
         <div class="section-intro">
@@ -390,6 +476,89 @@
             </p>
           </div>
           <div class="leitner-rule" id="detail-rule">Doğru çözersen 2. Kutuya (3 Gün) çıkar</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="playground-section" id="canli-dene">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Sadece anlatmıyoruz — özelliklerini burada canlı dene</h2>
+          <p>
+            Rövanş'ın uygulama içi <strong>Karalama Tahtası</strong>'nda parmağınla veya farenle doğrudan işlem yap,
+            sağdaki <strong>Bugünkü Rövanş</strong> simülatöründe kartları kutular arasında ilerlet.
+          </p>
+        </div>
+
+        <div class="playground-grid">
+          <!-- Left: Interactive Scratchpad Canvas -->
+          <div class="play-card">
+            <div class="play-card-head">
+              <div>
+                <div class="play-kicker">Bölünmüş Karalama Tahtası</div>
+                <h3>Kağıt-kalem aramadan çiz, çöz</h3>
+              </div>
+              <button type="button" class="scratch-tool-btn" id="scratch-sol-btn">Çözümü Göster</button>
+            </div>
+
+            <div class="scratch-problem">
+              <strong>TYT Geometri:</strong> Dik kenarları <strong>6 cm</strong> ve <strong>8 cm</strong> olan ABC dik üçgeninin hipotenüs uzunluğu ve alanı kaçtır? Aşağıdaki beyaz alana istediğin gibi çizim yapabilirsin.
+            </div>
+
+            <div class="scratch-toolbar">
+              <div class="scratch-colors" role="group" aria-label="Kalem rengi">
+                <button type="button" class="swatch-btn" style="background:#5B2EFF;" data-color="#5B2EFF" aria-pressed="true" aria-label="Mor kalem"></button>
+                <button type="button" class="swatch-btn" style="background:#FF8A00;" data-color="#FF8A00" aria-pressed="false" aria-label="Turuncu kalem"></button>
+                <button type="button" class="swatch-btn" style="background:#0F0B2B;" data-color="#0F0B2B" aria-pressed="false" aria-label="Siyah kalem"></button>
+                <button type="button" class="scratch-tool-btn" id="scratch-eraser" aria-pressed="false">Silgi</button>
+              </div>
+              <button type="button" class="scratch-tool-btn" id="scratch-clear">Temizle</button>
+            </div>
+
+            <div class="scratch-canvas-wrap">
+              <canvas id="scratch-canvas" class="scratch-canvas" width="540" height="240" aria-label="İnteraktif karalama tahtası"></canvas>
+            </div>
+
+            <div class="scratch-sol" id="scratch-sol">
+              <strong>Çözüm:</strong> 6–8–10 özel dik üçgeninden hipotenüs <strong>|AC| = 10 cm</strong>; alan = (6 × 8) / 2 = <strong>24 cm²</strong> bulunur.
+            </div>
+          </div>
+
+          <!-- Right: Interactive Bugünkü Rövanş Card Simulator -->
+          <div class="play-card">
+            <div class="play-card-head">
+              <div>
+                <div class="play-kicker">İnteraktif Rövanş Kartı</div>
+                <h3>Bugünkü Rövanş Simülatörü</h3>
+              </div>
+              <span class="demo-badge demo-badge-amber" id="sim-streak">🔥 7 Gün Seri</span>
+            </div>
+
+            <div class="sim-boxes" aria-label="Canlı Leitner kutu sayaçları">
+              <div class="sim-box" id="sim-b1"><div class="sim-box-lbl">1. Gün</div><div class="sim-box-val" id="sim-v1">4</div></div>
+              <div class="sim-box" id="sim-b2"><div class="sim-box-lbl">3. Gün</div><div class="sim-box-val" id="sim-v2">6</div></div>
+              <div class="sim-box" id="sim-b3"><div class="sim-box-lbl">7. Gün</div><div class="sim-box-val" id="sim-v3">9</div></div>
+              <div class="sim-box" id="sim-b4"><div class="sim-box-lbl">21. Gün</div><div class="sim-box-val" id="sim-v4">18</div></div>
+            </div>
+
+            <div class="sim-q-box">
+              <div class="sim-q-top">
+                <span class="demo-badge" id="sim-subj">TYT Matematik · Problemler</span>
+                <span class="demo-badge demo-badge-amber" id="sim-reason">Dikkat Hatası</span>
+              </div>
+              <p class="sim-q-text" id="sim-q-text"></p>
+              <button type="button" class="scratch-tool-btn" id="sim-toggle-note" style="justify-self:start;">Çözüm notunu göster</button>
+              <div class="sim-note-box" id="sim-note-box" hidden>
+                <strong>Çözüm Notun</strong>
+                <span id="sim-note-text"></span>
+              </div>
+              <div class="sim-actions">
+                <button type="button" class="sim-btn-fail" id="sim-fail-btn">Tekrar takıldım · Yarın</button>
+                <button type="button" class="sim-btn-pass" id="sim-pass-btn">Çözdüm ✓ · Üst kutu</button>
+              </div>
+              <div class="sim-toast" id="sim-toast" aria-live="polite">Kartı test etmek için butonlara tıkla!</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -653,7 +822,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="./assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-light" src="./assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-dark" src="./assets/logo_beyaz.png" alt="Rövanş" />
         <span class="footer-meta">© 2026 ASGEG Group · com.asgeggroup.rovans</span>
       </div>
       <div class="footer-links">
@@ -1477,6 +1647,215 @@
     document.getElementById('demo-finish-download').addEventListener('click', downloadScoreCard);
 
     renderCurrentQuestion();
+
+    // Interactive Ebbinghaus Forgetting Curve tabs
+    const curveTabs = document.querySelectorAll('.curve-tab');
+    const curveRovansG = document.getElementById('curve-rovans-group');
+    const curveNormalG = document.getElementById('curve-normal-group');
+    const curveStat1 = document.getElementById('curve-stat-1');
+    const curveStat2 = document.getElementById('curve-stat-2');
+    const curveCaption = document.getElementById('curve-caption');
+
+    curveTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        curveTabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const mode = tab.dataset.curve;
+        if (mode === 'both') {
+          curveRovansG.style.opacity = '1';
+          curveNormalG.style.opacity = '1';
+          curveStat1.innerHTML = '21. Gün Akılda Kalma: <strong>%94 vs %15</strong>';
+          curveStat2.innerHTML = 'Net Farkı: <strong>+79 Puan Kalıcılık</strong>';
+          curveCaption.textContent = 'Her turuncu sıçrama noktası, Rövanş\'ın soruyu tam unutulmak üzereyken (1., 3., 7. ve 21. günlerde) otomatik önüne getirdiği rövanş anıdır.';
+        } else if (mode === 'rovans') {
+          curveRovansG.style.opacity = '1';
+          curveNormalG.style.opacity = '0.12';
+          curveStat1.innerHTML = 'Rövanş 21. Gün: <strong>%94 Kalıcı Hafıza</strong>';
+          curveStat2.innerHTML = 'Tekrar Döngüsü: <strong>1 → 3 → 7 → 21 Gün</strong>';
+          curveCaption.textContent = 'Aralıklı tekrar her seferinde hafıza izini güçlendirir; 4. tekrardan sonra soru kalıcı nete dönüşür.';
+        } else {
+          curveRovansG.style.opacity = '0.12';
+          curveNormalG.style.opacity = '1';
+          curveStat1.innerHTML = 'Tekrarsız 21. Gün: <strong>Yalnızca %15</strong>';
+          curveStat2.innerHTML = 'Unutma Kaybı: <strong>%85 Silinir</strong>';
+          curveCaption.textContent = 'Çözümü sadece okuyup kapatmak 24 saat içinde bilginin yarısından fazlasının uçup gitmesine yol açar.';
+        }
+      });
+    });
+
+    // Live Scratchpad Canvas (PointerEvent mouse + touch)
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let penColor = '#5B2EFF';
+    let eraserMode = false;
+
+    function drawGuideTriangle() {
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Light graph dots
+      ctx.fillStyle = 'rgba(91, 46, 255, 0.12)';
+      for (let x = 24; x < canvas.width; x += 24) {
+        for (let y = 24; y < canvas.height; y += 24) {
+          ctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
+      // Subtle 6-8-10 guide triangle on left side
+      ctx.strokeStyle = '#0F0B2B';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(56, 48);
+      ctx.lineTo(56, 196);
+      ctx.lineTo(246, 196);
+      ctx.closePath();
+      ctx.stroke();
+      // Right angle square
+      ctx.strokeRect(56, 180, 16, 16);
+      ctx.fillStyle = '#0F0B2B';
+      ctx.font = '700 14px Poppins, sans-serif';
+      ctx.fillText('A', 42, 46);
+      ctx.fillText('B', 40, 206);
+      ctx.fillText('C', 252, 206);
+      ctx.fillStyle = '#5B2EFF';
+      ctx.fillText('6 cm', 14, 126);
+      ctx.fillText('8 cm', 132, 218);
+      ctx.fillStyle = '#B45309';
+      ctx.fillText('x = ?', 162, 108);
+      ctx.fillStyle = '#9D95CE';
+      ctx.font = '500 13px Inter, sans-serif';
+      ctx.fillText('Sağ boşluğa işlemini çiz →', 310, 42);
+      ctx.restore();
+    }
+    drawGuideTriangle();
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const pos = getCanvasPos(e);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = eraserMode ? '#FFFFFF' : penColor;
+      ctx.lineWidth = eraserMode ? 18 : 3.2;
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+    const stopDraw = () => { drawing = false; };
+    canvas.addEventListener('pointerup', stopDraw);
+    canvas.addEventListener('pointercancel', stopDraw);
+
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+    const eraserBtn = document.getElementById('scratch-eraser');
+    swatchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        eraserMode = false;
+        eraserBtn.setAttribute('aria-pressed', 'false');
+        penColor = btn.dataset.color;
+        swatchBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+    eraserBtn.addEventListener('click', () => {
+      eraserMode = !eraserMode;
+      eraserBtn.setAttribute('aria-pressed', String(eraserMode));
+    });
+    document.getElementById('scratch-clear').addEventListener('click', drawGuideTriangle);
+    const scratchSol = document.getElementById('scratch-sol');
+    const scratchSolBtn = document.getElementById('scratch-sol-btn');
+    scratchSolBtn.addEventListener('click', () => {
+      const open = scratchSol.classList.toggle('open');
+      scratchSolBtn.textContent = open ? 'Çözümü Gizle' : 'Çözümü Göster';
+    });
+
+    // Interactive Bugünkü Rövanş Card Simulator
+    const simCards = [
+      {
+        subj: 'TYT Matematik · Problemler',
+        reason: 'Dikkat Hatası',
+        text: 'Bir araç A\'dan B\'ye 60 km/sa hızla gidip 90 km/sa hızla dönüyor. Bu aracın gidiş-dönüş ortalama hızı kaç km/sa\'tir?',
+        note: 'V_ort = 2·60·90 / (60 + 90) = 72 km/sa. Asla aritmetik ortalama (75) alma!'
+      },
+      {
+        subj: 'AYT Matematik · Türev',
+        reason: 'Bilgi Eksikliği',
+        text: 'f\'(x) grafiği x = 1 noktasında x-eksenine teğet ise x = 1 noktasında yerel ekstremum var mıdır?',
+        note: 'Hayır! Teğet noktada f\'(x) işaret değiştirmediği için x = 1 yerel ekstremum değildir.'
+      },
+      {
+        subj: 'KPSS Tarih · İnkılap',
+        reason: 'Unutma',
+        text: 'TBMM\'nin uluslararası alanda ilk siyasi başarısı olarak kabul edilen antlaşma hangisidir?',
+        note: 'Gümrü Antlaşması (3 Aralık 1920) — TBMM\'yi tanıyan ilk devlet Ermenistan olmuştur.'
+      },
+      {
+        subj: 'TYT Türkçe · Dil Bilgisi',
+        reason: 'Yorum / Okuma',
+        text: '"Şey" sözcüğü her zaman ayrı mı yazılır? "Her şey", "bir şey", "hiçbir şey" örneklerini hatırla.',
+        note: 'Evet! Türkçede "şey" sözcüğü daima ayrı yazılır; "hiçbir" bitişik, "şey" ayrıdır.'
+      }
+    ];
+    let simIdx = 0;
+    const simCounts = [4, 6, 9, 18];
+    const simSubjEl = document.getElementById('sim-subj');
+    const simReasonEl = document.getElementById('sim-reason');
+    const simTextEl = document.getElementById('sim-q-text');
+    const simNoteBox = document.getElementById('sim-note-box');
+    const simNoteText = document.getElementById('sim-note-text');
+    const simToggleNote = document.getElementById('sim-toggle-note');
+    const simToast = document.getElementById('sim-toast');
+
+    function renderSimCard() {
+      const card = simCards[simIdx % simCards.length];
+      simSubjEl.textContent = card.subj;
+      simReasonEl.textContent = card.reason;
+      simTextEl.textContent = card.text;
+      simNoteText.textContent = card.note;
+      simNoteBox.hidden = true;
+      simToggleNote.textContent = 'Çözüm notunu göster';
+      simCounts.forEach((v, idx) => {
+        document.getElementById(`sim-v${idx + 1}`).textContent = String(v);
+      });
+    }
+    function pulseSimBox(boxIndex) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`sim-b${i}`).classList.remove('is-pulse');
+      }
+      document.getElementById(`sim-b${boxIndex}`).classList.add('is-pulse');
+    }
+    simToggleNote.addEventListener('click', () => {
+      simNoteBox.hidden = !simNoteBox.hidden;
+      simToggleNote.textContent = simNoteBox.hidden ? 'Çözüm notunu göster' : 'Çözüm notunu gizle';
+    });
+    document.getElementById('sim-pass-btn').addEventListener('click', () => {
+      if (simCounts[0] > 0) simCounts[0] -= 1;
+      simCounts[1] += 1;
+      simIdx += 1;
+      renderSimCard();
+      pulseSimBox(2);
+      simToast.textContent = '✓ Harika! Soru 2. Kutuya (3 Gün) yükseldi, sıradaki kart geldi.';
+    });
+    document.getElementById('sim-fail-btn').addEventListener('click', () => {
+      simCounts[0] += 1;
+      simIdx += 1;
+      renderSimCard();
+      pulseSimBox(1);
+      simToast.textContent = '↺ Hiç sorun değil! Soru 1. Kutuda (yarın tekrar) olarak işaretlendi.';
+    });
+    renderSimCard();
   </script>
 </body>
 </html>

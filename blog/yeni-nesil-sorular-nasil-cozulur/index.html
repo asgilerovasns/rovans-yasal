@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css" />
+  <script src="../../theme.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -115,7 +116,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="../../" aria-label="Rövanş Ana Sayfa">
-        <img class="brand-wordmark" src="../../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-light" src="../../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="../../assets/logo_beyaz.png" alt="Rövanş" />
         <span class="brand-tag">Kendini geç.</span>
       </a>
       <nav class="main-nav" aria-label="Ana menü">
@@ -125,6 +127,7 @@
         <a href="../">Blog</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
         <a class="btn btn-primary btn-compact" href="https://play.google.com/store/apps/details?id=com.asgeggroup.rovans" target="_blank" rel="noopener noreferrer">Android'de indir</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menüyü aç">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -376,7 +379,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="../../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-light" src="../../assets/logo_ana.png" alt="Rövanş" />
+        <img class="logo-dark" src="../../assets/logo_beyaz.png" alt="Rövanş" />
         <span class="footer-meta">© 2026 ASGEG Group · com.asgeggroup.rovans</span>
       </div>
       <div class="footer-links">

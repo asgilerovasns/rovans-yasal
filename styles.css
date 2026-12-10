@@ -16,7 +16,35 @@
   --danger-bg: #FEE2E2;
   --border: rgba(15, 11, 43, 0.1);
   --border-strong: rgba(91, 46, 255, 0.24);
+  --header-bg: rgba(247, 245, 255, 0.92);
+  --grid-line: rgba(91, 46, 255, 0.04);
+  --dark-card-bg: #0F0B2B;
+  --dark-card-border: rgba(139, 92, 246, 0.35);
   --max-w: 1120px;
+}
+
+[data-theme="dark"] {
+  --paper: #0B0720;
+  --paper-alt: #17113B;
+  --surface: #120D30;
+  --ink: #F5F3FF;
+  --ink-soft: #D0CAF2;
+  --ink-muted: #9D95CE;
+  --primary: #744BFF;
+  --primary-hover: #6236FA;
+  --secondary: #A78BFA;
+  --accent: #FF8A00;
+  --accent-text: #FFB547;
+  --success: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.16);
+  --danger: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.16);
+  --border: rgba(167, 139, 250, 0.16);
+  --border-strong: rgba(139, 92, 246, 0.42);
+  --header-bg: rgba(11, 7, 32, 0.88);
+  --grid-line: rgba(139, 92, 246, 0.075);
+  --dark-card-bg: #17113D;
+  --dark-card-border: rgba(167, 139, 250, 0.38);
 }
 
 *, *::before, *::after {
@@ -33,11 +61,14 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    linear-gradient(to right, rgba(91, 46, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(91, 46, 255, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
+    radial-gradient(circle at 18% 0%, rgba(91, 46, 255, 0.16), transparent 42%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 680px, 36px 36px, 36px 36px;
+  background-repeat: no-repeat, repeat, repeat;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4 {
@@ -73,9 +104,43 @@ summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247, 245, 255, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+}
+
+.logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
 }
 
 .header-inner {
@@ -583,7 +648,8 @@ summary:focus-visible {
   border-color: var(--primary);
 }
 
-.demo-letter {
+.demo-letter,
+.demo-option-letter {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
@@ -604,7 +670,8 @@ summary:focus-visible {
   border-color: var(--success);
 }
 
-.demo-option.is-correct .demo-letter {
+.demo-option.is-correct .demo-letter,
+.demo-option.is-correct .demo-option-letter {
   background: var(--success);
   border-color: var(--success);
   color: #FFFFFF;
@@ -615,7 +682,8 @@ summary:focus-visible {
   border-color: var(--danger);
 }
 
-.demo-option.is-wrong .demo-letter {
+.demo-option.is-wrong .demo-letter,
+.demo-option.is-wrong .demo-option-letter {
   background: var(--danger);
   border-color: var(--danger);
   color: #FFFFFF;
@@ -1759,6 +1827,415 @@ summary:focus-visible {
   gap: 16px;
 }
 
+/* Dark Mode Surface & Contrast Polish */
+[data-theme="dark"] .countdown-card-kpss {
+  background: linear-gradient(135deg, #120D30 0%, #1C144A 100%);
+}
+
+[data-theme="dark"] .cd-box {
+  background: #1C1448;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+[data-theme="dark"] .calc-summary,
+[data-theme="dark"] .demo-finish-card,
+[data-theme="dark"] .article-cta-box,
+[data-theme="dark"] .partner-band {
+  background: linear-gradient(145deg, #171042 0%, #0F0A2E 100%);
+  border: 1px solid var(--border-strong);
+}
+
+[data-theme="dark"] .partner-band {
+  border-left: 0;
+  border-right: 0;
+}
+
+[data-theme="dark"] .leitner-step[aria-selected="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .leitner-step[aria-selected="true"] .step-box {
+  color: #FFE0B2;
+}
+
+[data-theme="dark"] .calc-input:focus {
+  background: #1E1750;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .comparison-table {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .comparison-table th {
+  background: var(--paper-alt);
+}
+
+[data-theme="dark"] .demo-figure-box {
+  background: #FFFFFF;
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+[data-theme="dark"] .demo-figure-box .demo-badge {
+  background: #EFEAFF;
+  color: #5B2EFF;
+}
+
+[data-theme="dark"] .demo-figure-box .demo-badge-amber {
+  background: rgba(255, 138, 0, 0.16);
+  color: #B45309;
+}
+
+[data-theme="dark"] .btn-accent {
+  color: #0F0B2B;
+}
+
+[data-theme="dark"] .phone-shell {
+  background: #070416;
+  border: 1.5px solid rgba(167, 139, 250, 0.32);
+  box-shadow: 0 32px 72px -18px rgba(91, 46, 255, 0.42);
+}
+
+/* Ebbinghaus Forgetting Curve Interactive Comparison */
+.curve-section {
+  padding: 76px 0;
+}
+
+.curve-card {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.curve-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.curve-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.curve-tab {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.curve-tab[aria-selected="true"] {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.curve-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.curve-stat-pill {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--paper-alt);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.curve-stat-pill strong {
+  color: var(--accent-text);
+}
+
+.curve-svg-wrap {
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.curve-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.curve-caption {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+/* Live Playground: Scratchpad Canvas + Interactive Leitner Card Simulator */
+.playground-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 76px 0;
+}
+
+.playground-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.play-card {
+  background: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.play-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.play-kicker {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+
+.play-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.scratch-problem {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.scratch-problem strong {
+  color: var(--ink);
+}
+
+.scratch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scratch-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.swatch-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  transform: scale(1.1);
+}
+
+.scratch-tool-btn {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.scratch-tool-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.scratch-canvas-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+}
+
+.scratch-canvas {
+  display: block;
+  width: 100%;
+  height: 240px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.scratch-sol {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--paper-alt);
+  border-left: 4px solid var(--accent);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.scratch-sol.open {
+  display: block;
+}
+
+/* Interactive Leitner Card Simulator */
+.sim-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sim-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sim-box.is-pulse {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.sim-box-lbl {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.sim-box-val {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sim-q-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  flex: 1;
+}
+
+.sim-q-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sim-q-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.sim-note-box {
+  background: var(--paper-alt);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.sim-note-box strong {
+  display: block;
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 2px;
+}
+
+.sim-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-btn-fail {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-btn-pass {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1.5px solid var(--success);
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-toast {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  min-height: 20px;
+}
+
 /* Footer */
 .site-footer {
   background: var(--surface);
@@ -1816,7 +2293,8 @@ summary:focus-visible {
   .calc-shell,
   .blog-grid,
   .article-layout,
-  .related-grid {
+  .related-grid,
+  .playground-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
@@ -1874,6 +2352,34 @@ summary:focus-visible {
 
   .brand-tag {
     display: none;
+  }
+
+  .theme-toggle {
+    padding: 0 10px;
+    height: 38px;
+  }
+
+  .theme-toggle span {
+    display: none;
+  }
+
+  .header-actions .btn-compact {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .brand-wordmark {
+    height: 30px;
+  }
+
+  .play-card,
+  .curve-card {
+    padding: 18px;
+    min-width: 0;
+  }
+
+  .sim-actions {
+    grid-template-columns: 1fr;
   }
 
   .demo-card {
