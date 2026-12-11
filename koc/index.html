@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rövanş Koç &amp; Dershane Paneli — Öğrenci Yanlış Takip ve Ödevlendirme</title>
+  <meta name="description" content="Dershaneler, etüt merkezleri ve YKS/KPSS koçları için canlı öğrenci yanlış radarı, zayıf konu analizi ve tek tıkla ödevlendirme paneli." />
+  <link rel="canonical" href="https://rovansapp.tr/koc/" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+  <style>
+    .koc-wrap { padding: 36px 0 72px; }
+    .koc-hero { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); gap: 24px; align-items: center; }
+    .koc-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; padding: 24px; }
+    .koc-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+    .koc-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .koc-kpi-lbl { font-size: 12px; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .koc-kpi-val { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+    .koc-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .koc-input { height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--paper); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 14px; width: 100%; }
+    .koc-student-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+    .koc-student { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: grid; gap: 14px; }
+    .koc-student-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .koc-avatar { width: 42px; height: 42px; border-radius: 999px; background: rgba(116,75,255,0.18); color: var(--primary); font-family: 'Poppins', sans-serif; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .koc-mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+    .koc-mini { background: var(--paper); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .koc-mini strong { display: block; font-family: 'Poppins', sans-serif; font-size: 16px; color: var(--ink); }
+    .koc-mini span { font-size: 11px; color: var(--ink-muted); }
+    .koc-weak-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .koc-weak-pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(255,138,0,0.15); color: var(--accent-text); border: 1px solid rgba(255,138,0,0.34); }
+    .koc-code-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(135deg, #171042 0%, #271574 100%); color: #fff; border-radius: 20px; padding: 18px 22px; border: 1px solid var(--border-strong); }
+    .koc-code-val { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0.04em; color: #FFB547; }
+    .koc-modal-backdrop { position: fixed; inset: 0; background: rgba(6,4,18,0.72); z-index: 80; display: grid; place-items: center; padding: 16px; }
+    .koc-modal-backdrop[hidden] { display: none !important; }
+    .koc-modal { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; padding: 22px; display: grid; gap: 12px; }
+    .koc-toast { margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600; background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+    .koc-toast[hidden] { display: none !important; }
+    .koc-err { color: var(--danger); font-size: 13px; font-weight: 600; }
+    @media (max-width: 900px) {
+      .koc-hero, .koc-student-grid { grid-template-columns: minmax(0,1fr); }
+      .koc-kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 520px) {
+      .koc-mini-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+  </style>
+</head>
+<body class="home-clean">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Rövanş Ana Sayfa">
+        <img class="brand-wordmark logo-light" src="../assets/logo_ana.png" alt="Rövanş" />
+        <img class="brand-wordmark logo-dark" src="../assets/logo_beyaz.png" alt="Rövanş" />
+        <span class="brand-tag">Koç &amp; Dershane</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="../">Ana Sayfa</a>
+        <a href="./" class="nav-active">Koç Paneli</a>
+        <a href="../erken-erisim/">Erken Erişim</a>
+        <a href="../net-hesapla/">Net Hesapla</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Açık temaya geç">☀️ <span>Gündüz</span></button>
+        <button type="button" class="btn btn-secondary btn-compact" id="koc-logout-btn" hidden>Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="koc-wrap">
+    <div class="container">
+      <!-- AUTH / DEMO LANDING VIEW -->
+      <section id="koc-auth-view">
+        <div class="koc-hero">
+          <div>
+            <span class="hero-eyebrow">Dershaneler, Etüt Merkezleri &amp; Koçlar İçin</span>
+            <h1 style="font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:800;margin-bottom:14px;">Öğrencilerinin hangi konuda takıldığını canlı gör, tek tıkla ödev ver.</h1>
+            <p style="color:var(--ink-soft);font-size:16px;max-width:52ch;">
+              Öğrenciler 6 haneli kurum davet kodunuzla uygulamadan bağlanır. Kaç yanlış yaptıkları, haftalık tekrar doğrulukları ve en çok zorlandıkları konular otomatik ekranınıza düşer.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
+              <button type="button" class="btn btn-accent" id="koc-open-demo">🚀 Canlı Dershane Demosunu Aç</button>
+              <a class="btn btn-secondary" href="mailto:info@rovansapp.tr?subject=Dershane%20Kocluk%20Demo%20Talebi">Kurumsal İş Birliği →</a>
+            </div>
+          </div>
+
+          <div class="koc-card">
+            <h2 style="font-size:20px;font-weight:800;">Koç / Kurum Girişi</h2>
+            <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">Rövanş hesabınızla giriş yaparak bağlı öğrencilerinizi canlı yönetin.</p>
+            <form id="koc-login-form" style="display:grid;gap:10px;margin-top:16px;">
+              <input class="koc-input" type="email" id="koc-email" placeholder="E-posta adresiniz" required />
+              <input class="koc-input" type="password" id="koc-pass" placeholder="Şifreniz" required />
+              <button type="submit" class="btn btn-primary" id="koc-login-btn" style="width:100%;">Panele Giriş Yap</button>
+              <div class="koc-err" id="koc-login-err"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="koc-dashboard" hidden>
+        <div class="koc-code-box">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.05em;color:#CFC9F2;" id="koc-mode-kicker">KURUM / KOÇ DAVET KODUNUZ</div>
+            <div class="koc-code-val" id="koc-code-val">RVS-DEMO</div>
+            <div style="font-size:13px;color:#CFC9F2;" id="koc-inst-name">Rövanş Örnek Dershane Sunumu</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-accent btn-compact" id="koc-copy-code">Kodu Kopyala</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="koc-exit-demo" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);">Giriş Ekranına Dön</button>
+          </div>
+        </div>
+
+        <div class="koc-toast" id="koc-toast" hidden></div>
+
+        <div class="koc-kpi-grid">
+          <div class="koc-kpi"><div class="koc-kpi-lbl">Bağlı Öğrenci</div><div class="koc-kpi-val" id="kpi-students">0</div></div>
+          <div class="koc-kpi"><div class="koc-kpi-lbl">Toplam Yanlış Havuzu</div><div class="koc-kpi-val" id="kpi-wrong">0</div></div>
+          <div class="koc-kpi"><div class="koc-kpi-lbl">7 Günlük Tekrar</div><div class="koc-kpi-val" id="kpi-reviews">0</div></div>
+          <div class="koc-kpi"><div class="koc-kpi-lbl">Ortalama Doğruluk</div><div class="koc-kpi-val" id="kpi-acc">%0</div></div>
+        </div>
+
+        <div class="koc-toolbar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="calc-tab" data-track="ALL" aria-selected="true">Tümü</button>
+            <button type="button" class="calc-tab" data-track="YKS" aria-selected="false">YKS</button>
+            <button type="button" class="calc-tab" data-track="KPSS" aria-selected="false">KPSS</button>
+          </div>
+          <div style="min-width:220px;flex:1;max-width:320px;">
+            <input class="koc-input" type="search" id="koc-search" placeholder="Öğrenci veya zayıf konu ara..." />
+          </div>
+        </div>
+
+        <div class="koc-student-grid" id="koc-student-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Assign Homework Modal -->
+  <div class="koc-modal-backdrop" id="koc-assign-modal" hidden>
+    <div class="koc-modal" role="dialog" aria-modal="true" aria-labelledby="assign-modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="assign-modal-title" style="font-size:18px;font-weight:800;">Ödev Gönder</h3>
+        <button type="button" class="scratch-tool-btn" id="assign-close-btn">✕</button>
+      </div>
+      <form id="assign-form" style="display:grid;gap:10px;">
+        <input class="koc-input" id="assign-title" placeholder="Ödev başlığı (ör: TYT Problemler Rövanşı)" required />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input class="koc-input" id="assign-subject" placeholder="Ders (ör: Matematik)" />
+          <input class="koc-input" id="assign-topic" placeholder="Konu (ör: Problemler)" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input class="koc-input" type="number" id="assign-count" value="15" min="1" max="500" placeholder="Hedef soru" />
+          <input class="koc-input" type="date" id="assign-due" />
+        </div>
+        <input class="koc-input" id="assign-notes" placeholder="Koç notu (isteğe bağlı)" />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ödevi Öğrenciye Gönder</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SB_URL = 'https://svflvrmbgxpdrnfulmrs.supabase.co';
+    const SB_KEY = 'sb_publishable_90lucKpmxRhMc-0hniHu5g_3Rwh5cdA';
+    let authToken = null;
+    let isDemo = false;
+    let studentsData = [];
+    let activeTrack = 'ALL';
+    let assignStudentId = null;
+
+    const DEMO_STUDENTS = [
+      { student_id:'d1', display_name:'Zeynep Yılmaz', username:'zeynep_yks', exam_track:'YKS', total_questions:54, mastered_count:24, box1_count:12, due_today_count:8, weekly_reviews:38, weekly_correct:29, pending_assignments:1, top_weak_topics:[{subject:'Matematik',topic:'Problemler (Hareket/Yüzde)',count:9},{subject:'Geometri',topic:'Üçgende Açı & Benzerlik',count:6},{subject:'Fizik',topic:'Optik & Dalgalar',count:4}] },
+      { student_id:'d2', display_name:'Mehmet Kaya', username:'mehmet_kpss', exam_track:'KPSS', total_questions:41, mastered_count:22, box1_count:6, due_today_count:5, weekly_reviews:31, weekly_correct:27, pending_assignments:0, top_weak_topics:[{subject:'Matematik (GY)',topic:'Sayısal Mantık & Grafik',count:7},{subject:'Tarih (GK)',topic:'Osmanlı Dağılma Dönemi',count:5},{subject:'Vatandaşlık',topic:'1982 Anayasası',count:3}] },
+      { student_id:'d3', display_name:'Elif Demir', username:'elif_sayisal', exam_track:'YKS', total_questions:68, mastered_count:31, box1_count:15, due_today_count:11, weekly_reviews:44, weekly_correct:32, pending_assignments:2, top_weak_topics:[{subject:'AYT Matematik',topic:'Türev',count:11},{subject:'AYT Kimya',topic:'Organik Kimya',count:7},{subject:'AYT Fizik',topic:'Elektrik ve Manyetizma',count:5}] },
+      { student_id:'d4', display_name:'Emre Şahin', username:'emre_ea', exam_track:'YKS', total_questions:33, mastered_count:14, box1_count:8, due_today_count:6, weekly_reviews:22, weekly_correct:17, pending_assignments:1, top_weak_topics:[{subject:'TYT Türkçe',topic:'Paragraf Yapısı & Akış',count:6},{subject:'AYT Edebiyat',topic:'Divan Edebiyatı',count:5},{subject:'TYT Matematik',topic:'Üslü & Köklü Sayılar',count:4}] },
+      { student_id:'d5', display_name:'Ayşe Arslan', username:'ayse_kpss', exam_track:'KPSS', total_questions:49, mastered_count:28, box1_count:5, due_today_count:3, weekly_reviews:36, weekly_correct:32, pending_assignments:0, top_weak_topics:[{subject:'Coğrafya (GK)',topic:'İklim ve Yer Şekilleri',count:6},{subject:'Türkçe (GY)',topic:'Sözel Mantık',count:4}] },
+      { student_id:'d6', display_name:'Can Özkan', username:'can_mf27', exam_track:'YKS', total_questions:72, mastered_count:25, box1_count:19, due_today_count:14, weekly_reviews:29, weekly_correct:19, pending_assignments:2, top_weak_topics:[{subject:'AYT Matematik',topic:'İntegral',count:12},{subject:'AYT Fizik',topic:'Çembersel Hareket',count:8},{subject:'TYT Geometri',topic:'Çember & Daire',count:6}] }
+    ];
+
+    const authView = document.getElementById('koc-auth-view');
+    const dashView = document.getElementById('koc-dashboard');
+    const logoutBtn = document.getElementById('koc-logout-btn');
+    const toastEl = document.getElementById('koc-toast');
+    const gridEl = document.getElementById('koc-student-grid');
+    const modalEl = document.getElementById('koc-assign-modal');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      setTimeout(() => { toastEl.hidden = true; }, 4500);
+    }
+
+    function renderDashboard() {
+      const q = document.getElementById('koc-search').value.trim().toLowerCase();
+      const filtered = studentsData.filter((s) => {
+        if (activeTrack !== 'ALL' && s.exam_track !== activeTrack) return false;
+        if (!q) return true;
+        const weakTxt = (s.top_weak_topics || []).map((w) => `${w.subject} ${w.topic}`).join(' ').toLowerCase();
+        return s.display_name.toLowerCase().includes(q) || (s.username || '').toLowerCase().includes(q) || weakTxt.includes(q);
+      });
+
+      const totalWrong = studentsData.reduce((a, b) => a + (b.total_questions || 0), 0);
+      const totalRev = studentsData.reduce((a, b) => a + (b.weekly_reviews || 0), 0);
+      const totalCorr = studentsData.reduce((a, b) => a + (b.weekly_correct || 0), 0);
+      const avgAcc = totalRev > 0 ? Math.round((totalCorr * 100) / totalRev) : 0;
+
+      document.getElementById('kpi-students').textContent = String(studentsData.length);
+      document.getElementById('kpi-wrong').textContent = String(totalWrong);
+      document.getElementById('kpi-reviews').textContent = String(totalRev);
+      document.getElementById('kpi-acc').textContent = `%${avgAcc}`;
+
+      gridEl.innerHTML = '';
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '<div class="koc-card" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);">Eşleşen bağlı öğrenci bulunamadı. Yukarıdaki 6 haneli davet kodunu öğrencilerinle paylaşarak anında takip başlatabilirsin.</div>';
+        return;
+      }
+
+      filtered.forEach((s) => {
+        const acc = s.weekly_reviews > 0 ? Math.round((s.weekly_correct * 100) / s.weekly_reviews) : 0;
+        const card = document.createElement('article');
+        card.className = 'koc-student';
+        const weakHtml = (s.top_weak_topics || []).map((w) => `<span class="koc-weak-pill">${w.subject} · ${w.topic} (${w.count})</span>`).join('');
+        card.innerHTML = `
+          <div class="koc-student-top">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="koc-avatar">${(s.display_name || 'Ö')[0].toUpperCase()}</div>
+              <div style="min-width:0;">
+                <div style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.display_name}</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);">${s.exam_track}${s.username ? ' · @' + s.username : ''} · ${s.pending_assignments || 0} bekleyen ödev</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-accent btn-compact" data-assign="${s.student_id}">+ Ödev Ver</button>
+          </div>
+          <div class="koc-mini-grid">
+            <div class="koc-mini"><strong>${s.total_questions || 0}</strong><span>Yanlış</span></div>
+            <div class="koc-mini"><strong style="color:${(s.box1_count||0) >= 10 ? 'var(--danger)' : 'var(--ink)'};">${s.box1_count || 0}</strong><span>Kritik K1</span></div>
+            <div class="koc-mini"><strong>%${acc}</strong><span>7G Doğruluk</span></div>
+            <div class="koc-mini"><strong style="color:var(--success);">${s.mastered_count || 0}</strong><span>Öğrenilen</span></div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">En Çok Takıldığı Konular</div>
+            <div class="koc-weak-list">${weakHtml || '<span style="font-size:12px;color:var(--ink-muted);">Henüz zayıf konu birikmedi</span>'}</div>
+          </div>
+        `;
+        card.querySelector('[data-assign]').addEventListener('click', () => openAssignModal(s));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openAssignModal(student) {
+      assignStudentId = student.student_id;
+      const first = (student.top_weak_topics || [])[0];
+      document.getElementById('assign-modal-title').textContent = `${student.display_name} · Ödev Ver`;
+      document.getElementById('assign-title').value = first ? `${first.topic} Rövanş Görevi` : 'Haftalık Yanlış Tekrarı';
+      document.getElementById('assign-subject').value = first ? first.subject : '';
+      document.getElementById('assign-topic').value = first ? first.topic : '';
+      document.getElementById('assign-count').value = '15';
+      const d = new Date(Date.now() + 3 * 86400000);
+      document.getElementById('assign-due').value = d.toISOString().slice(0, 10);
+      document.getElementById('assign-notes').value = '';
+      modalEl.hidden = false;
+    }
+
+    document.getElementById('assign-close-btn').addEventListener('click', () => { modalEl.hidden = true; });
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) modalEl.hidden = true; });
+
+    document.getElementById('assign-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('assign-title').value.trim();
+      const subject = document.getElementById('assign-subject').value.trim();
+      const topic = document.getElementById('assign-topic').value.trim();
+      const count = parseInt(document.getElementById('assign-count').value, 10) || 15;
+      const due = document.getElementById('assign-due').value || null;
+      const notes = document.getElementById('assign-notes').value.trim();
+
+      if (isDemo) {
+        const st = studentsData.find((x) => x.student_id === assignStudentId);
+        if (st) st.pending_assignments = (st.pending_assignments || 0) + 1;
+        modalEl.hidden = true;
+        renderDashboard();
+        showToast(`✓ Demo ödev gönderildi: "${title}" (${count} soru)`);
+        return;
+      }
+
+      const r = await fetch(`${SB_URL}/rest/v1/rpc/create_coach_assignment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': `Bearer ${authToken}` },
+        body: JSON.stringify({ p_student_id: assignStudentId, p_title: title, p_subject: subject, p_topic: topic, p_target_count: count, p_due_date: due, p_notes: notes })
+      });
+      modalEl.hidden = true;
+      if (r.ok) {
+        showToast(`✓ Ödev öğrenciye gönderildi: "${title}"`);
+        await loadLiveCoachData();
+      } else {
+        showToast('Ödev gönderilemedi, lütfen tekrar dene.');
+      }
+    });
+
+    async function loadLiveCoachData() {
+      const headers = { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': `Bearer ${authToken}` };
+      const [profR, stuR] = await Promise.all([
+        fetch(`${SB_URL}/rest/v1/rpc/ensure_my_coach_profile`, { method: 'POST', headers, body: JSON.stringify({ p_institution_name: '' }) }),
+        fetch(`${SB_URL}/rest/v1/rpc/get_coach_students_overview`, { method: 'POST', headers, body: '{}' })
+      ]);
+      if (profR.ok) {
+        const profArr = await profR.json();
+        const prof = Array.isArray(profArr) ? profArr[0] : profArr;
+        if (prof) {
+          document.getElementById('koc-code-val').textContent = prof.coach_code;
+          document.getElementById('koc-inst-name').textContent = prof.institution_name || 'Rövanş Koç Hesabı · Canlı Veri';
+        }
+      }
+      studentsData = stuR.ok ? await stuR.json() : [];
+      renderDashboard();
+    }
+
+    document.getElementById('koc-open-demo').addEventListener('click', () => {
+      isDemo = true;
+      studentsData = JSON.parse(JSON.stringify(DEMO_STUDENTS));
+      document.getElementById('koc-mode-kicker').textContent = 'CANLI DERSHANE SUNUM DEMOSU · ÖRNEK KOD';
+      document.getElementById('koc-code-val').textContent = 'RVS-DEMO';
+      document.getElementById('koc-inst-name').textContent = 'Örnek Kurum: Urfa Başarı YKS & KPSS Kurs Merkezi';
+      authView.hidden = true;
+      dashView.hidden = false;
+      logoutBtn.hidden = false;
+      renderDashboard();
+    });
+
+    document.getElementById('koc-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('koc-login-err');
+      const btn = document.getElementById('koc-login-btn');
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Giriş yapılıyor...';
+      try {
+        const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY },
+          body: JSON.stringify({
+            email: document.getElementById('koc-email').value.trim(),
+            password: document.getElementById('koc-pass').value
+          })
+        });
+        const j = await r.json();
+        if (!r.ok || !j.access_token) throw new Error(j.error_description || j.msg || 'E-posta veya şifre hatalı.');
+        authToken = j.access_token;
+        isDemo = false;
+        document.getElementById('koc-mode-kicker').textContent = 'CANLI KOÇ / DERSHANE DAVET KODUNUZ';
+        authView.hidden = true;
+        dashView.hidden = false;
+        logoutBtn.hidden = false;
+        await loadLiveCoachData();
+      } catch (ex) {
+        errEl.textContent = ex.message || 'Giriş yapılamadı.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Panele Giriş Yap';
+      }
+    });
+
+    function exitDashboard() {
+      authToken = null;
+      isDemo = false;
+      dashView.hidden = true;
+      authView.hidden = false;
+      logoutBtn.hidden = true;
+    }
+    logoutBtn.addEventListener('click', exitDashboard);
+    document.getElementById('koc-exit-demo').addEventListener('click', exitDashboard);
+
+    document.getElementById('koc-copy-code').addEventListener('click', async () => {
+      const code = document.getElementById('koc-code-val').textContent;
+      try { await navigator.clipboard.writeText(code); showToast(`✓ Davet kodu kopyalandı: ${code}`); } catch (_) {}
+    });
+
+    document.querySelectorAll('.calc-tab[data-track]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.calc-tab[data-track]').forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        activeTrack = tab.dataset.track;
+        renderDashboard();
+      });
+    });
+    document.getElementById('koc-search').addEventListener('input', renderDashboard);
+  </script>
+</body>
+</html>
