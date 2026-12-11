@@ -35,16 +35,16 @@
       <div class="legal-shell">
         <a class="legal-back" href="../">← Rövanş ana sayfasına dön</a>
         <h1>KVKK ve Gizlilik Politikası</h1>
-        <p class="legal-meta">Uygulama: <strong>Rövanş v2.0</strong> (<code>com.asgeggroup.rovans</code>) · Geliştirici: <strong>ASGEG Group</strong> · Son Güncelleme: 10 Aralık 2026</p>
+        <p class="legal-meta">Uygulama: <strong>Rövanş v2.1</strong> (<code>com.asgeggroup.rovans</code>) · Geliştirici: <strong>ASGEG Group</strong> · Son Güncelleme: 11 Aralık 2026</p>
 
         <section class="legal-card">
           <h2>1. Veri Sorumlusu ve Hibrit Mimari</h2>
-          <p>Rövanş v2.0 (com.asgeggroup.rovans), ASGEG Group tarafından YKS ve KPSS hazırlık sürecini desteklemek amacıyla geliştirilmiştir. Uygulama çevrimdışı çalışma öncelikli hibrit bir mimari kullanır: cihaz içi yerel depolama (SQLite/Room) ile HTTPS ve Satır Düzeyi Güvenlik (RLS) korumalı Supabase bulut altyapısı (Auth, PostgreSQL ve özel Storage) birlikte çalışır.</p>
+          <p>Rövanş v2.1 (com.asgeggroup.rovans), ASGEG Group tarafından YKS ve KPSS hazırlık sürecini desteklemek amacıyla geliştirilmiştir. Uygulama çevrimdışı çalışma öncelikli hibrit bir mimari kullanır: cihaz içi yerel depolama (SQLite/Room) ile HTTPS ve Satır Düzeyi Güvenlik (RLS) korumalı Supabase bulut altyapısı (Auth, PostgreSQL ve özel Storage) birlikte çalışır.</p>
         </section>
 
         <section class="legal-card">
           <h2>2. İşlenen Veriler</h2>
-          <p>Hesabınızı, çalışma defterinizi ve sosyal özelliklerinizi sunabilmek için yalnızca gerekli veriler işlenir: e-posta adresi, kullanıcı adı, görünen ad, seçilen sınav alanı (YKS veya KPSS), avatar tercihleri, çalışma ayarları (tema, günlük hedef, bildirim saatleri ve odak ekran sabitleme tercihi), eklediğiniz soru ve çözüm fotoğrafları ile çözüm notları, Leitner tekrar kayıtları, odak kronometresi oturumları ile arkadaşlık ve düello kayıtları. Reklam ağı bulunmaz ve verileriniz üçüncü taraflara satılmaz.</p>
+          <p>Hesabınızı, çalışma defterinizi, koçluk takibinizi ve sosyal özelliklerinizi sunabilmek için yalnızca gerekli veriler işlenir: e-posta adresi, kullanıcı adı, görünen ad, seçilen sınav alanı (YKS veya KPSS), avatar tercihleri, çalışma ayarları (tema, günlük hedef, bildirim saatleri ve odak ekran sabitleme tercihi), eklediğiniz soru ve çözüm fotoğrafları ile çözüm notları, Leitner tekrar kayıtları, odak kronometresi oturumları, isteğe bağlı koçluk bağlantı/ödev kayıtları ile arkadaşlık ve düello kayıtları. Reklam ağı bulunmaz ve verileriniz üçüncü taraflara satılmaz.</p>
         </section>
 
         <section class="legal-card">
@@ -53,13 +53,13 @@
         </section>
 
         <section class="legal-card">
-          <h2>4. Otomatik Ders/Konu Tanıma (ML Kit OCR &amp; İsteğe Bağlı Yapay Zeka)</h2>
-          <p>Soru fotoğrafı eklendiğinde öncelikle cihaz içi Google ML Kit OCR ve yerel Türkçe müfredat sınıflandırıcı çalışır. İnternet bağlantısı açıkken ve düşük güven veya doğrulama ihtiyacında görsel, yalnızca ders ve konu tespiti amacıyla güvenli Supabase sunucu uç noktası üzerinden yapay zeka doğrulamasına iletilebilir; görseller reklam veya model eğitimi amacıyla kullanılmaz.</p>
+          <h2>4. Otomatik Ders/Konu Tanıma ve İsteğe Bağlı Yapay Zekâ Çözümü</h2>
+          <p>Soru fotoğrafı eklendiğinde öncelikle cihaz içi Google ML Kit OCR ve yerel Türkçe müfredat sınıflandırıcı çalışır. İnternet bağlantısı açıkken ders/konu doğrulaması için veya kullanıcı tarafından açıkça talep edildiğinde (<strong>"Yapay Zekâ ile Çöz"</strong> özelliği) ilgili soru görseli, güvenli Supabase sunucu uç noktası aracılığıyla Google Gemini API servisine yalnızca anlık konu tespiti ya da adım adım çözüm üretimi amacıyla iletilebilir. Üretilen çözüm cihaz içi defterinize kaydedilir; görselleriniz reklam, profilleme veya üçüncü taraf model eğitimi amacıyla kullanılmaz ve API anahtarları cihazda barındırılmaz.</p>
         </section>
 
         <section class="legal-card">
-          <h2>5. Arkadaş Kapışması (Düello) ve Kullanıcı Güvenliği (UGC)</h2>
-          <p>Arkadaşlık isteği göndermek için kullanıcı adı paylaşılır. Kendi defterinize eklediğiniz soru fotoğrafları asla başka kullanıcılarla paylaşılmaz (%100 kişisel, şifreli özel defterinizde kalır). Arkadaş Kapışması yalnızca Rövanş'ın özgün / açık lisanslı (ve ileride anlaşmalı yayınevi) Yeni Nesil soru havuzu üzerinden gerçekleştirilir. Rahatsız edici kullanıcı adları veya taciz durumlarında "Şikayet Et &amp; Engelle" seçeneği ile kullanıcıyı anında engelleyebilir, şikayet edilen profillerin otomatik karantinaya alınmasını sağlayabilirsiniz.</p>
+          <h2>5. Koçluk &amp; Dershane Takibi, Arkadaş Kapışması ve Kullanıcı Güvenliği</h2>
+          <p>Arkadaşlık isteği göndermek için kullanıcı adı paylaşılır; kendi defterinize eklediğiniz soru fotoğrafları asla başka öğrencilerle paylaşılmaz. İsteğe bağlı <strong>Koçluk &amp; Dershane</strong> sisteminde öğrenci yalnızca kendi girdiği 6 haneli davet kodu ve açık onayıyla bir koça bağlanır; bu durumda bağlı koç yalnızca ders/konu bazlı yanlış istatistiklerini ve ödev durumunu görebilir, öğrenci dilediği an tek dokunuşla bağlantıyı kesebilir. Arkadaş Kapışması yalnızca Rövanş'ın özgün / açık lisanslı Yeni Nesil soru havuzu üzerinden gerçekleştirilir. Rahatsız edici durumlarda "Şikayet Et &amp; Engelle" seçeneği ile kullanıcıyı anında engelleyebilirsiniz.</p>
         </section>
 
         <section class="legal-card">
